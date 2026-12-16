@@ -1,0 +1,26 @@
+Debug = true
+
+[33m[tester::#BU7] [0m[94mRunning tests for Stage #BU7 (bu7)[0m
+[33m[tester::#BU7] [0m[94mWrote /tmp/tokenizer-2870334397/pineapple.tiktoken with 269 tokens. Its tokens of more than one byte:[0m
+[33m[tester::#BU7] [0m[94m  256 "r "[0m
+[33m[tester::#BU7] [0m[94m  257 "r r"[0m
+[33m[tester::#BU7] [0m[94m  258 "ip"[0m
+[33m[tester::#BU7] [0m[94m  259 "zip"[0m
+[33m[tester::#BU7] [0m[94m  260 "er"[0m
+[33m[tester::#BU7] [0m[94m  261 "per"[0m
+[33m[tester::#BU7] [0m[94m  262 "zipper"[0m
+[33m[tester::#BU7] [0m[94m  263 "oc"[0m
+[33m[tester::#BU7] [0m[94m  264 "roc"[0m
+[33m[tester::#BU7] [0m[94m  265 "et"[0m
+[33m[tester::#BU7] [0m[94m  266 "ket"[0m
+[33m[tester::#BU7] [0m[94m  267 "rocket"[0m
+[33m[tester::#BU7] [0m[94m  268 " rocket"[0m
+[33m[tester::#BU7] [0m[94mGPT-2's pattern splits the text into "zipper", " rocket"[0m
+[33m[tester::#BU7] [0m[94mCase: no token crosses a word boundary[0m
+[33m[tester::#BU7] [0m[94m$ ./your_program.sh encode --ranks /tmp/tokenizer-2870334397/pineapple.tiktoken 'zipper rocket'[0m
+[33m[your_program] [0m[0m259 72 233 257 263 266[0m
+[33m[tester::#BU7] [0m[91mExpected 2 tokens: 262 268[0m
+[33m[tester::#BU7] [0m[91mGot 6 tokens: 259 72 233 257 263 266[0m
+[33m[tester::#BU7] [0m[91mFirst difference at token #1: expected 262 ("zipper"), got 259 ("zip")[0m
+[33m[tester::#BU7] [0m[91mHint: This is what merging the whole text as one piece gives. Split it into pieces with GPT-2's pattern first, and merge each piece on its own.[0m
+[33m[tester::#BU7] [0m[91mTest failed[0m

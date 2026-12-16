@@ -1,0 +1,8 @@
+Debug = true
+
+[33m[tester::#YM1] [0m[94mRunning tests for Stage #YM1 (ym1)[0m
+[33m[tester::#YM1] [0m[94mCase: one token per byte[0m
+[33m[tester::#YM1] [0m[94m$ ./your_program.sh encode hello[0m
+[33m[your_program] [0m[0m104, 101, 108, 108, 111[0m
+[33m[tester::#YM1] [0m[91mExpected token ids separated by single spaces, got "104, 101, 108, 108, 111"[0m
+[33m[tester::#YM1] [0m[91mTest failed[0m
