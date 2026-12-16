@@ -11,9 +11,10 @@ import (
 // tiktokenAnswers are tiktoken's own answers, recorded by scripts/record_tiktoken_answers.py.
 type tiktokenAnswers struct {
 	Splits []struct {
-		Text   string   `json:"text"`
-		R50k   []string `json:"r50k"`
-		Cl100k []string `json:"cl100k"`
+		Text     string              `json:"text"`
+		R50k     []string            `json:"r50k"`
+		Cl100k   []string            `json:"cl100k"`
+		Variants map[string][]string `json:"variants"`
 	} `json:"splits"`
 	Cl100k []struct {
 		Text   string `json:"text"`
@@ -59,6 +60,41 @@ func TestSplittersMatchTiktokenPatterns(t *testing.T) {
 		}
 		if got := splitCl100k(answer.Text); !slices.Equal(got, answer.Cl100k) {
 			t.Fatalf("cl100k_base split of %q: expected %q, got %q", answer.Text, answer.Cl100k, got)
+		}
+	}
+}
+
+// The patterns with a mistake in them give the same pieces as Python's regex does with the same mistake, so a
+// case that tells one apart from the real pattern catches the mistake.
+func TestMistakenSplittersMatchPython(t *testing.T) {
+	answers := loadTiktokenAnswers(t)
+	splitters := map[string]Splitter{
+		"r50k_ascii_digits":                splitR50kASCIIDigits,
+		"r50k_no_space_before_punctuation": splitR50kNoSpaceBeforePunctuation,
+		"r50k_ignore_case":                 splitR50kIgnoreCase,
+		"cl100k_ascii_digits":              splitCl100kASCIIDigits,
+		"cl100k_match_case":                splitCl100kMatchCase,
+	}
+	for name, split := range splitters {
+		differs := 0
+		for _, answer := range answers.Splits {
+			expected, ok := answer.Variants[name]
+			if !ok {
+				t.Fatalf("no recorded split for %s", name)
+			}
+			if got := split(answer.Text); !slices.Equal(got, expected) {
+				t.Fatalf("%s split of %q: expected %q, got %q", name, answer.Text, expected, got)
+			}
+			real := answer.R50k
+			if name[:4] == "cl10" {
+				real = answer.Cl100k
+			}
+			if !slices.Equal(expected, real) {
+				differs++
+			}
+		}
+		if differs == 0 {
+			t.Errorf("%s never splits differently from the real pattern", name)
 		}
 	}
 }

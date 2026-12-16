@@ -1,0 +1,354 @@
+Debug = true
+
+[33m[tester::#BU7] [0m[94mRunning tests for Stage #BU7 (bu7)[0m
+[33m[tester::#BU7] [0m[94mWrote /tmp/tokenizer-391507832/blueberry.tiktoken with 269 tokens, in a random order. Its tokens of more than one byte:[0m
+[33m[tester::#BU7] [0m[94m  256 "r "[0m
+[33m[tester::#BU7] [0m[94m  257 "r r"[0m
+[33m[tester::#BU7] [0m[94m  258 "ip"[0m
+[33m[tester::#BU7] [0m[94m  259 "zip"[0m
+[33m[tester::#BU7] [0m[94m  260 "er"[0m
+[33m[tester::#BU7] [0m[94m  261 "per"[0m
+[33m[tester::#BU7] [0m[94m  262 "zipper"[0m
+[33m[tester::#BU7] [0m[94m  263 "oc"[0m
+[33m[tester::#BU7] [0m[94m  264 "roc"[0m
+[33m[tester::#BU7] [0m[94m  265 "et"[0m
+[33m[tester::#BU7] [0m[94m  266 "ket"[0m
+[33m[tester::#BU7] [0m[94m  267 "rocket"[0m
+[33m[tester::#BU7] [0m[94m  268 " rocket"[0m
+[33m[tester::#BU7] [0m[94mGPT-2's pattern splits the text into "zipper", " rocket"[0m
+[33m[tester::#BU7] [0m[94mCase: no token crosses a word boundary[0m
+[33m[tester::#BU7] [0m[94m$ ./your_program.sh encode --ranks /tmp/tokenizer-391507832/blueberry.tiktoken 'zipper rocket'[0m
+[33m[your_program] [0m[0m262 268[0m
+[33m[tester::#BU7] [0m[92m✓ Got 2 expected tokens[0m
+[33m[tester::#BU7] [0m[94mWrote /tmp/tokenizer-391507832/apple.tiktoken with 268 tokens, in a random order. Its tokens of more than one byte:[0m
+[33m[tester::#BU7] [0m[94m  256 "n'"[0m
+[33m[tester::#BU7] [0m[94m  257 "l "[0m
+[33m[tester::#BU7] [0m[94m  258 "8&"[0m
+[33m[tester::#BU7] [0m[94m  259 "on"[0m
+[33m[tester::#BU7] [0m[94m  260 "lc"[0m
+[33m[tester::#BU7] [0m[94m  261 "fa"[0m
+[33m[tester::#BU7] [0m[94m  262 "lcon"[0m
+[33m[tester::#BU7] [0m[94m  263 "falcon"[0m
+[33m[tester::#BU7] [0m[94m  264 "'l"[0m
+[33m[tester::#BU7] [0m[94m  265 "'ll"[0m
+[33m[tester::#BU7] [0m[94m  266 "78"[0m
+[33m[tester::#BU7] [0m[94m  267 " 78"[0m
+[33m[tester::#BU7] [0m[94mGPT-2's pattern splits the text into "falcon", "'ll", " 78", "&"[0m
+[33m[tester::#BU7] [0m[94mCase: contractions, numbers and punctuation are pieces of their own[0m
+[33m[tester::#BU7] [0m[94m$ ./your_program.sh encode --ranks /tmp/tokenizer-391507832/apple.tiktoken 'falcon'\''ll 78&'[0m
+[33m[your_program] [0m[0m263 265 267 127[0m
+[33m[tester::#BU7] [0m[92m✓ Got 4 expected tokens[0m
+[33m[tester::#BU7] [0m[94mWrote /tmp/tokenizer-391507832/grape.tiktoken with 269 tokens, in a random order. Its tokens of more than one byte:[0m
+[33m[tester::#BU7] [0m[94m  256 "  "[0m
+[33m[tester::#BU7] [0m[94m  257 "    "[0m
+[33m[tester::#BU7] [0m[94m  258 "     "[0m
+[33m[tester::#BU7] [0m[94m  259 "or"[0m
+[33m[tester::#BU7] [0m[94m  260 "ar"[0m
+[33m[tester::#BU7] [0m[94m  261 "har"[0m
+[33m[tester::#BU7] [0m[94m  262 "harb"[0m
+[33m[tester::#BU7] [0m[94m  263 "harbor"[0m
+[33m[tester::#BU7] [0m[94m  264 "mar"[0m
+[33m[tester::#BU7] [0m[94m  265 " mar"[0m
+[33m[tester::#BU7] [0m[94m  266 "le"[0m
+[33m[tester::#BU7] [0m[94m  267 " marb"[0m
+[33m[tester::#BU7] [0m[94m  268 " marble"[0m
+[33m[tester::#BU7] [0m[94mGPT-2's pattern splits the text into "harbor", "    ", " marble"[0m
+[33m[tester::#BU7] [0m[94mCase: the last space of a run starts the next word's piece[0m
+[33m[tester::#BU7] [0m[94m$ ./your_program.sh encode --ranks /tmp/tokenizer-391507832/grape.tiktoken 'harbor     marble'[0m
+[33m[your_program] [0m[0m263 257 268[0m
+[33m[tester::#BU7] [0m[92m✓ Got 3 expected tokens[0m
+[33m[tester::#BU7] [0m[94mWrote /tmp/tokenizer-391507832/strawberry-39.tiktoken with 270 tokens, in a random order. Its tokens of more than one byte:[0m
+[33m[tester::#BU7] [0m[94m  256 "e "[0m
+[33m[tester::#BU7] [0m[94m  257 "9\xd9"[0m
+[33m[tester::#BU7] [0m[94m  258 "\xa3 "[0m
+[33m[tester::#BU7] [0m[94m  259 "le"[0m
+[33m[tester::#BU7] [0m[94m  260 "bb"[0m
+[33m[tester::#BU7] [0m[94m  261 "bble"[0m
+[33m[tester::#BU7] [0m[94m  262 "bu"[0m
+[33m[tester::#BU7] [0m[94m  263 "bubble"[0m
+[33m[tester::#BU7] [0m[94m  264 " 9\xd9"[0m
+[33m[tester::#BU7] [0m[94m  265 "te"[0m
+[33m[tester::#BU7] [0m[94m  266 "but"[0m
+[33m[tester::#BU7] [0m[94m  267 "butte"[0m
+[33m[tester::#BU7] [0m[94m  268 " butte"[0m
+[33m[tester::#BU7] [0m[94m  269 " butter"[0m
+[33m[tester::#BU7] [0m[94mGPT-2's pattern splits the text into "bubble", " 9٣", " butter"[0m
+[33m[tester::#BU7] [0m[94mCase: numbers include digits that aren't ASCII[0m
+[33m[tester::#BU7] [0m[94m$ ./your_program.sh encode --ranks /tmp/tokenizer-391507832/strawberry-39.tiktoken 'bubble 9٣ butter'[0m
+[33m[your_program] [0m[0m263 203 47 220 100 269[0m
+[33m[tester::#BU7] [0m[94mTo rebuild strawberry-39.tiktoken, save these 270 lines to it, in this order:[0m
+[33m[tester::#BU7] [0m[0mkQ== 190[0m
+[33m[tester::#BU7] [0m[0mPg== 29[0m
+[33m[tester::#BU7] [0m[0mxQ== 250[0m
+[33m[tester::#BU7] [0m[0m6g== 56[0m
+[33m[tester::#BU7] [0m[0mVQ== 170[0m
+[33m[tester::#BU7] [0m[0mdw== 89[0m
+[33m[tester::#BU7] [0m[0mag== 185[0m
+[33m[tester::#BU7] [0m[0mjw== 215[0m
+[33m[tester::#BU7] [0m[0mRA== 147[0m
+[33m[tester::#BU7] [0m[0mMA== 152[0m
+[33m[tester::#BU7] [0m[0mtA== 69[0m
+[33m[tester::#BU7] [0m[0m7A== 72[0m
+[33m[tester::#BU7] [0m[0mfw== 48[0m
+[33m[tester::#BU7] [0m[0mpA== 21[0m
+[33m[tester::#BU7] [0m[0m1Q== 17[0m
+[33m[tester::#BU7] [0m[0m8w== 26[0m
+[33m[tester::#BU7] [0m[0mww== 206[0m
+[33m[tester::#BU7] [0m[0mZQ== 87[0m
+[33m[tester::#BU7] [0m[0mNA== 28[0m
+[33m[tester::#BU7] [0m[0mXQ== 207[0m
+[33m[tester::#BU7] [0m[0mlg== 126[0m
+[33m[tester::#BU7] [0m[0mbQ== 27[0m
+[33m[tester::#BU7] [0m[0m7g== 229[0m
+[33m[tester::#BU7] [0m[0m4g== 65[0m
+[33m[tester::#BU7] [0m[0mtg== 139[0m
+[33m[tester::#BU7] [0m[0meA== 172[0m
+[33m[tester::#BU7] [0m[0m2A== 214[0m
+[33m[tester::#BU7] [0m[0m4A== 226[0m
+[33m[tester::#BU7] [0m[0mIQ== 178[0m
+[33m[tester::#BU7] [0m[0maA== 213[0m
+[33m[tester::#BU7] [0m[0mrw== 128[0m
+[33m[tester::#BU7] [0m[0mfA== 193[0m
+[33m[tester::#BU7] [0m[0mTg== 85[0m
+[33m[tester::#BU7] [0m[0mrQ== 132[0m
+[33m[tester::#BU7] [0m[0m3Q== 53[0m
+[33m[tester::#BU7] [0m[0mvw== 168[0m
+[33m[tester::#BU7] [0m[0mAg== 241[0m
+[33m[tester::#BU7] [0m[0mYnViYmxl 263[0m
+[33m[tester::#BU7] [0m[0mOA== 115[0m
+[33m[tester::#BU7] [0m[0mAQ== 130[0m
+[33m[tester::#BU7] [0m[0mPA== 113[0m
+[33m[tester::#BU7] [0m[0mFg== 211[0m
+[33m[tester::#BU7] [0m[0mBQ== 253[0m
+[33m[tester::#BU7] [0m[0myw== 252[0m
+[33m[tester::#BU7] [0m[0moQ== 54[0m
+[33m[tester::#BU7] [0m[0mzQ== 209[0m
+[33m[tester::#BU7] [0m[0m6Q== 232[0m
+[33m[tester::#BU7] [0m[0mKA== 74[0m
+[33m[tester::#BU7] [0m[0mzg== 141[0m
+[33m[tester::#BU7] [0m[0mHQ== 81[0m
+[33m[tester::#BU7] [0m[0mLQ== 79[0m
+[33m[tester::#BU7] [0m[0msA== 20[0m
+[33m[tester::#BU7] [0m[0muA== 78[0m
+[33m[tester::#BU7] [0m[0myg== 182[0m
+[33m[tester::#BU7] [0m[0mRQ== 114[0m
+[33m[tester::#BU7] [0m[0m8A== 104[0m
+[33m[tester::#BU7] [0m[0mpw== 123[0m
+[33m[tester::#BU7] [0m[0mbw== 158[0m
+[33m[tester::#BU7] [0m[0mDg== 144[0m
+[33m[tester::#BU7] [0m[0m0Q== 136[0m
+[33m[tester::#BU7] [0m[0mxw== 117[0m
+[33m[tester::#BU7] [0m[0msg== 237[0m
+[33m[tester::#BU7] [0m[0mcw== 233[0m
+[33m[tester::#BU7] [0m[0mLA== 195[0m
+[33m[tester::#BU7] [0m[0mYnU= 262[0m
+[33m[tester::#BU7] [0m[0mFw== 204[0m
+[33m[tester::#BU7] [0m[0m5A== 242[0m
+[33m[tester::#BU7] [0m[0m4w== 67[0m
+[33m[tester::#BU7] [0m[0myA== 31[0m
+[33m[tester::#BU7] [0m[0mvg== 201[0m
+[33m[tester::#BU7] [0m[0mIg== 88[0m
+[33m[tester::#BU7] [0m[0m5g== 174[0m
+[33m[tester::#BU7] [0m[0mDw== 14[0m
+[33m[tester::#BU7] [0m[0miw== 19[0m
+[33m[tester::#BU7] [0m[0mQg== 216[0m
+[33m[tester::#BU7] [0m[0m3A== 4[0m
+[33m[tester::#BU7] [0m[0mdGU= 265[0m
+[33m[tester::#BU7] [0m[0mRw== 164[0m
+[33m[tester::#BU7] [0m[0mxg== 106[0m
+[33m[tester::#BU7] [0m[0mAA== 225[0m
+[33m[tester::#BU7] [0m[0mcg== 227[0m
+[33m[tester::#BU7] [0m[0mDQ== 25[0m
+[33m[tester::#BU7] [0m[0mAw== 240[0m
+[33m[tester::#BU7] [0m[0mYmJsZQ== 261[0m
+[33m[tester::#BU7] [0m[0mbg== 52[0m
+[33m[tester::#BU7] [0m[0m3w== 119[0m
+[33m[tester::#BU7] [0m[0mgQ== 94[0m
+[33m[tester::#BU7] [0m[0mng== 218[0m
+[33m[tester::#BU7] [0m[0mMw== 231[0m
+[33m[tester::#BU7] [0m[0mlQ== 107[0m
+[33m[tester::#BU7] [0m[0m0w== 37[0m
+[33m[tester::#BU7] [0m[0mIA== 203[0m
+[33m[tester::#BU7] [0m[0m5w== 244[0m
+[33m[tester::#BU7] [0m[0mMg== 188[0m
+[33m[tester::#BU7] [0m[0mUw== 42[0m
+[33m[tester::#BU7] [0m[0mnA== 80[0m
+[33m[tester::#BU7] [0m[0mtQ== 55[0m
+[33m[tester::#BU7] [0m[0mwQ== 50[0m
+[33m[tester::#BU7] [0m[0m6A== 238[0m
+[33m[tester::#BU7] [0m[0mVw== 196[0m
+[33m[tester::#BU7] [0m[0mdg== 137[0m
+[33m[tester::#BU7] [0m[0mHw== 1[0m
+[33m[tester::#BU7] [0m[0mbA== 149[0m
+[33m[tester::#BU7] [0m[0m8g== 254[0m
+[33m[tester::#BU7] [0m[0m6w== 96[0m
+[33m[tester::#BU7] [0m[0mQw== 66[0m
+[33m[tester::#BU7] [0m[0mGw== 127[0m
+[33m[tester::#BU7] [0m[0mxA== 73[0m
+[33m[tester::#BU7] [0m[0m8Q== 90[0m
+[33m[tester::#BU7] [0m[0m0A== 145[0m
+[33m[tester::#BU7] [0m[0mfQ== 98[0m
+[33m[tester::#BU7] [0m[0mEw== 49[0m
+[33m[tester::#BU7] [0m[0mXA== 11[0m
+[33m[tester::#BU7] [0m[0mig== 243[0m
+[33m[tester::#BU7] [0m[0mfg== 84[0m
+[33m[tester::#BU7] [0m[0mkA== 133[0m
+[33m[tester::#BU7] [0m[0mKQ== 181[0m
+[33m[tester::#BU7] [0m[0mOg== 202[0m
+[33m[tester::#BU7] [0m[0m9w== 131[0m
+[33m[tester::#BU7] [0m[0mOw== 165[0m
+[33m[tester::#BU7] [0m[0m2g== 7[0m
+[33m[tester::#BU7] [0m[0mYg== 16[0m
+[33m[tester::#BU7] [0m[0mbGU= 259[0m
+[33m[tester::#BU7] [0m[0mSQ== 92[0m
+[33m[tester::#BU7] [0m[0mYA== 95[0m
+[33m[tester::#BU7] [0m[0mTA== 184[0m
+[33m[tester::#BU7] [0m[0mvA== 255[0m
+[33m[tester::#BU7] [0m[0mUQ== 247[0m
+[33m[tester::#BU7] [0m[0mYQ== 33[0m
+[33m[tester::#BU7] [0m[0m9g== 13[0m
+[33m[tester::#BU7] [0m[0mQA== 208[0m
+[33m[tester::#BU7] [0m[0miQ== 234[0m
+[33m[tester::#BU7] [0m[0mjA== 101[0m
+[33m[tester::#BU7] [0m[0mRg== 223[0m
+[33m[tester::#BU7] [0m[0m+w== 194[0m
+[33m[tester::#BU7] [0m[0mcA== 44[0m
+[33m[tester::#BU7] [0m[0mUA== 183[0m
+[33m[tester::#BU7] [0m[0mtw== 156[0m
+[33m[tester::#BU7] [0m[0mEQ== 236[0m
+[33m[tester::#BU7] [0m[0mCw== 224[0m
+[33m[tester::#BU7] [0m[0mFQ== 221[0m
+[33m[tester::#BU7] [0m[0mow== 100[0m
+[33m[tester::#BU7] [0m[0mWw== 200[0m
+[33m[tester::#BU7] [0m[0mUg== 75[0m
+[33m[tester::#BU7] [0m[0m4Q== 180[0m
+[33m[tester::#BU7] [0m[0mhQ== 212[0m
+[33m[tester::#BU7] [0m[0mVA== 105[0m
+[33m[tester::#BU7] [0m[0mzw== 245[0m
+[33m[tester::#BU7] [0m[0msw== 162[0m
+[33m[tester::#BU7] [0m[0mGg== 198[0m
+[33m[tester::#BU7] [0m[0mgA== 39[0m
+[33m[tester::#BU7] [0m[0mPw== 197[0m
+[33m[tester::#BU7] [0m[0maw== 235[0m
+[33m[tester::#BU7] [0m[0mjQ== 161[0m
+[33m[tester::#BU7] [0m[0maQ== 248[0m
+[33m[tester::#BU7] [0m[0mhw== 68[0m
+[33m[tester::#BU7] [0m[0mnQ== 58[0m
+[33m[tester::#BU7] [0m[0mJQ== 108[0m
+[33m[tester::#BU7] [0m[0mhg== 179[0m
+[33m[tester::#BU7] [0m[0mJw== 230[0m
+[33m[tester::#BU7] [0m[0mSw== 0[0m
+[33m[tester::#BU7] [0m[0mFA== 169[0m
+[33m[tester::#BU7] [0m[0mJA== 116[0m
+[33m[tester::#BU7] [0m[0m/w== 134[0m
+[33m[tester::#BU7] [0m[0mWQ== 246[0m
+[33m[tester::#BU7] [0m[0mLw== 176[0m
+[33m[tester::#BU7] [0m[0m5Q== 154[0m
+[33m[tester::#BU7] [0m[0mkw== 30[0m
+[33m[tester::#BU7] [0m[0muQ== 192[0m
+[33m[tester::#BU7] [0m[0mZA== 163[0m
+[33m[tester::#BU7] [0m[0mGQ== 191[0m
+[33m[tester::#BU7] [0m[0mZw== 118[0m
+[33m[tester::#BU7] [0m[0miA== 46[0m
+[33m[tester::#BU7] [0m[0mkg== 167[0m
+[33m[tester::#BU7] [0m[0m/A== 129[0m
+[33m[tester::#BU7] [0m[0mKw== 222[0m
+[33m[tester::#BU7] [0m[0mmA== 59[0m
+[33m[tester::#BU7] [0m[0mDA== 34[0m
+[33m[tester::#BU7] [0m[0m1g== 38[0m
+[33m[tester::#BU7] [0m[0mBg== 239[0m
+[33m[tester::#BU7] [0m[0mMQ== 51[0m
+[33m[tester::#BU7] [0m[0mIGJ1dHRl 268[0m
+[33m[tester::#BU7] [0m[0meQ== 15[0m
+[33m[tester::#BU7] [0m[0m9Q== 86[0m
+[33m[tester::#BU7] [0m[0mCg== 83[0m
+[33m[tester::#BU7] [0m[0m+Q== 77[0m
+[33m[tester::#BU7] [0m[0mWg== 135[0m
+[33m[tester::#BU7] [0m[0mHg== 160[0m
+[33m[tester::#BU7] [0m[0mLg== 228[0m
+[33m[tester::#BU7] [0m[0mlw== 109[0m
+[33m[tester::#BU7] [0m[0mqw== 217[0m
+[33m[tester::#BU7] [0m[0moyA= 258[0m
+[33m[tester::#BU7] [0m[0mug== 151[0m
+[33m[tester::#BU7] [0m[0mpQ== 24[0m
+[33m[tester::#BU7] [0m[0mTw== 110[0m
+[33m[tester::#BU7] [0m[0mmQ== 175[0m
+[33m[tester::#BU7] [0m[0mCA== 12[0m
+[33m[tester::#BU7] [0m[0mZg== 57[0m
+[33m[tester::#BU7] [0m[0mqg== 62[0m
+[33m[tester::#BU7] [0m[0m9A== 155[0m
+[33m[tester::#BU7] [0m[0mdQ== 111[0m
+[33m[tester::#BU7] [0m[0m1w== 186[0m
+[33m[tester::#BU7] [0m[0mPQ== 3[0m
+[33m[tester::#BU7] [0m[0mmg== 63[0m
+[33m[tester::#BU7] [0m[0mNg== 148[0m
+[33m[tester::#BU7] [0m[0mvQ== 64[0m
+[33m[tester::#BU7] [0m[0mBw== 251[0m
+[33m[tester::#BU7] [0m[0m/g== 122[0m
+[33m[tester::#BU7] [0m[0mGA== 36[0m
+[33m[tester::#BU7] [0m[0muw== 23[0m
+[33m[tester::#BU7] [0m[0mWA== 157[0m
+[33m[tester::#BU7] [0m[0mOQ== 47[0m
+[33m[tester::#BU7] [0m[0mzA== 142[0m
+[33m[tester::#BU7] [0m[0mIw== 2[0m
+[33m[tester::#BU7] [0m[0mXw== 97[0m
+[33m[tester::#BU7] [0m[0m2w== 138[0m
+[33m[tester::#BU7] [0m[0moA== 99[0m
+[33m[tester::#BU7] [0m[0mgg== 93[0m
+[33m[tester::#BU7] [0m[0mnw== 210[0m
+[33m[tester::#BU7] [0m[0mYnV0 266[0m
+[33m[tester::#BU7] [0m[0mXg== 22[0m
+[33m[tester::#BU7] [0m[0mEA== 70[0m
+[33m[tester::#BU7] [0m[0m+g== 103[0m
+[33m[tester::#BU7] [0m[0mBA== 143[0m
+[33m[tester::#BU7] [0m[0mhA== 150[0m
+[33m[tester::#BU7] [0m[0mHA== 9[0m
+[33m[tester::#BU7] [0m[0mrg== 76[0m
+[33m[tester::#BU7] [0m[0mwg== 10[0m
+[33m[tester::#BU7] [0m[0mpg== 205[0m
+[33m[tester::#BU7] [0m[0msQ== 5[0m
+[33m[tester::#BU7] [0m[0mNw== 187[0m
+[33m[tester::#BU7] [0m[0mQQ== 140[0m
+[33m[tester::#BU7] [0m[0myQ== 40[0m
+[33m[tester::#BU7] [0m[0mmw== 189[0m
+[33m[tester::#BU7] [0m[0mgw== 171[0m
+[33m[tester::#BU7] [0m[0mSg== 125[0m
+[33m[tester::#BU7] [0m[0m2Q== 220[0m
+[33m[tester::#BU7] [0m[0mTQ== 120[0m
+[33m[tester::#BU7] [0m[0mwA== 41[0m
+[33m[tester::#BU7] [0m[0mog== 166[0m
+[33m[tester::#BU7] [0m[0m+A== 102[0m
+[33m[tester::#BU7] [0m[0mjg== 173[0m
+[33m[tester::#BU7] [0m[0mNQ== 8[0m
+[33m[tester::#BU7] [0m[0mSA== 18[0m
+[33m[tester::#BU7] [0m[0mew== 45[0m
+[33m[tester::#BU7] [0m[0mcQ== 249[0m
+[33m[tester::#BU7] [0m[0mOdk= 257[0m
+[33m[tester::#BU7] [0m[0mIGJ1dHRlcg== 269[0m
+[33m[tester::#BU7] [0m[0m7w== 112[0m
+[33m[tester::#BU7] [0m[0mdA== 121[0m
+[33m[tester::#BU7] [0m[0mqQ== 71[0m
+[33m[tester::#BU7] [0m[0mYmI= 260[0m
+[33m[tester::#BU7] [0m[0mIDnZ 264[0m
+[33m[tester::#BU7] [0m[0mYnV0dGU= 267[0m
+[33m[tester::#BU7] [0m[0mVg== 199[0m
+[33m[tester::#BU7] [0m[0m/Q== 124[0m
+[33m[tester::#BU7] [0m[0m1A== 146[0m
+[33m[tester::#BU7] [0m[0mqA== 177[0m
+[33m[tester::#BU7] [0m[0m7Q== 60[0m
+[33m[tester::#BU7] [0m[0m3g== 91[0m
+[33m[tester::#BU7] [0m[0mJg== 153[0m
+[33m[tester::#BU7] [0m[0mYw== 219[0m
+[33m[tester::#BU7] [0m[0mZSA= 256[0m
+[33m[tester::#BU7] [0m[0mrA== 43[0m
+[33m[tester::#BU7] [0m[0mlA== 61[0m
+[33m[tester::#BU7] [0m[0meg== 6[0m
+[33m[tester::#BU7] [0m[0m0g== 35[0m
+[33m[tester::#BU7] [0m[0mKg== 32[0m
+[33m[tester::#BU7] [0m[0mCQ== 159[0m
+[33m[tester::#BU7] [0m[0mEg== 82[0m
+[33m[tester::#BU7] [0m[91mExpected 4 tokens: 263 264 100 269[0m
+[33m[tester::#BU7] [0m[91mGot 6 tokens: 263 203 47 220 100 269[0m
+[33m[tester::#BU7] [0m[91mFirst difference at token #2: expected 264 (" 9\xd9"), got 203 (" ")[0m
+[33m[tester::#BU7] [0m[91mHint: This is what a pattern that only takes ASCII digits as numbers gives. \p{N} matches every character that's a number, such as ² and ½.[0m
+[33m[tester::#BU7] [0m[91mTest failed[0m

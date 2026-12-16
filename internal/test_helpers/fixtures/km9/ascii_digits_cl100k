@@ -1,0 +1,28 @@
+Debug = true
+
+[33m[tester::#KM9] [0m[94mRunning tests for Stage #KM9 (km9)[0m
+[33m[tester::#KM9] [0m[94mWrote cl100k_base.tiktoken, GPT-4's ranks file from https://openaipublic.blob.core.windows.net/encodings/cl100k_base.tiktoken, to /tmp/tokenizer-1860831992/cl100k_base.tiktoken[0m
+[33m[tester::#KM9] [0m[94mCase: a common phrase[0m
+[33m[tester::#KM9] [0m[94m$ ./your_program.sh encode --encoding cl100k_base --ranks /tmp/tokenizer-1860831992/cl100k_base.tiktoken 'hello world'[0m
+[33m[your_program] [0m[0m15339 1917[0m
+[33m[tester::#KM9] [0m[92m✓ Got 2 expected tokens[0m
+[33m[tester::#KM9] [0m[94mCase: letters after punctuation, other scripts and emoji[0m
+[33m[tester::#KM9] [0m[94m$ ./your_program.sh encode --encoding cl100k_base --ranks /tmp/tokenizer-1860831992/cl100k_base.tiktoken 'hello world!!!? (안녕하세요!) lol123 😉'[0m
+[33m[your_program] [0m[0m15339 1917 12340 30 320 31495 230 75265 243 92245 16715 28509 4513 57037[0m
+[33m[tester::#KM9] [0m[92m✓ Got 14 expected tokens[0m
+[33m[tester::#KM9] [0m[94mCase: capitalized contractions, numbers of more than three digits and newlines[0m
+[33m[tester::#KM9] [0m[94m$ ./your_program.sh encode --encoding cl100k_base --ranks /tmp/tokenizer-1860831992/cl100k_base.tiktoken $'THEY\'VE Zipper, 2244772 naïve\n\nrocket (🚀)\n  cookie97473'[0m
+[33m[your_program] [0m[0m17673 56 6 4592 30332 716 11 220 10697 21144 17 95980 588 271 47890 320 9468 248 222 340 220 12829 26007 5958[0m
+[33m[tester::#KM9] [0m[92m✓ Got 24 expected tokens[0m
+[33m[tester::#KM9] [0m[94mCase: whitespace that ends with a newline[0m
+[33m[tester::#KM9] [0m[94m$ ./your_program.sh encode --encoding cl100k_base --ranks /tmp/tokenizer-1860831992/cl100k_base.tiktoken $'today\n \n'[0m
+[33m[your_program] [0m[0m31213 27907[0m
+[33m[tester::#KM9] [0m[92m✓ Got 2 expected tokens[0m
+[33m[tester::#KM9] [0m[94mCase: numbers include digits that aren't ASCII[0m
+[33m[tester::#KM9] [0m[94m$ ./your_program.sh encode --encoding cl100k_base --ranks /tmp/tokenizer-1860831992/cl100k_base.tiktoken 'letter ¹ walnut'[0m
+[33m[your_program] [0m[0m9638 2188 117 93729[0m
+[33m[tester::#KM9] [0m[91mExpected 4 tokens: 9638 220 60597 93729[0m
+[33m[tester::#KM9] [0m[91mGot 4 tokens: 9638 2188 117 93729[0m
+[33m[tester::#KM9] [0m[91mFirst difference at token #2: expected 220 (" "), got 2188 (" \xc2")[0m
+[33m[tester::#KM9] [0m[91mHint: This is what a pattern that only takes ASCII digits as numbers gives. \p{N} matches every character that's a number, such as ² and ½.[0m
+[33m[tester::#KM9] [0m[91mTest failed[0m

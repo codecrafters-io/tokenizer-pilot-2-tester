@@ -17,10 +17,22 @@ Debug = true
 [33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 206 179 206 181 206 185 206 172 32 99 111 98 97 108 116[0m
 [33m[your_program] [0m[0mγειά cobalt[0m
 [33m[tester::#XQ7] [0m[92m✓ Got "γειά cobalt"[0m
+[33m[tester::#XQ7] [0m[94mCase: decode a character of four bytes[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 119 97 108 110 117 116 32 240 159 142 137[0m
+[33m[your_program] [0m[0mwalnut 🎉[0m
+[33m[tester::#XQ7] [0m[92m✓ Got "walnut 🎉"[0m
+[33m[tester::#XQ7] [0m[94mCase: spaces at the start and end are kept[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 32 98 117 98 98 108 101 32 32[0m
+[33m[your_program] [0m[0m bubble  [0m
+[33m[tester::#XQ7] [0m[92m✓ Got " bubble  "[0m
 [33m[tester::#XQ7] [0m[94mCase: half a character becomes U+FFFD[0m
 [33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 104 195[0m
 [33m[your_program] [0m[0mh�[0m
 [33m[tester::#XQ7] [0m[92m✓ Got "h�"[0m
+[33m[tester::#XQ7] [0m[94mCase: byte 255 becomes U+FFFD[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 102 97 108 99 111 110 255 109 97 114 98 108 101[0m
+[33m[your_program] [0m[0mfalcon�marble[0m
+[33m[tester::#XQ7] [0m[92m✓ Got "falcon�marble"[0m
 [33m[tester::#XQ7] [0m[94mCase: a cut-off character becomes one U+FFFD[0m
 [33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 98 111 116 116 108 101 230 157 32 114 105 118 101 114[0m
 [33m[your_program] [0m[0mbottle� river[0m

@@ -9,6 +9,10 @@ Debug = true
 [33m[tester::#YM1] [0m[94m$ ./your_program.sh encode 'Zipper,  rocket cookie; '[0m
 [33m[your_program] [0m[0m90 105 112 112 101 114 44 32 32 114 111 99 107 101 116 32 99 111 111 107 105 101 59 32[0m
 [33m[tester::#YM1] [0m[92m✓ Got 24 expected tokens[0m
+[33m[tester::#YM1] [0m[94mCase: a tab is a byte too[0m
+[33m[tester::#YM1] [0m[94m$ ./your_program.sh encode $'ladder\tforest \tmarble'[0m
+[33m[your_program] [0m[0m108 97 100 100 101 114 9 102 111 114 101 115 116 32 9 109 97 114 98 108 101[0m
+[33m[tester::#YM1] [0m[92m✓ Got 21 expected tokens[0m
 [33m[tester::#YM1] [0m[94mCase: empty text gives an empty line[0m
 [33m[tester::#YM1] [0m[94m$ ./your_program.sh encode ''[0m
 [33m[your_program] [0m[0m[0m

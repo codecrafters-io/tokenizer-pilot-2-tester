@@ -1,0 +1,38 @@
+Debug = true
+
+[33m[tester::#XQ7] [0m[94mRunning tests for Stage #XQ7 (xq7)[0m
+[33m[tester::#XQ7] [0m[94mCase: é takes two bytes[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh encode 'héllo'[0m
+[33m[your_program] [0m[0m104 195 169 108 108 111[0m
+[33m[tester::#XQ7] [0m[92m✓ Got 6 expected tokens[0m
+[33m[tester::#XQ7] [0m[94mCase: characters of three and four bytes[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh encode 'zipper 中文 🚀'[0m
+[33m[your_program] [0m[0m122 105 112 112 101 114 32 228 184 173 230 150 135 32 240 159 154 128[0m
+[33m[tester::#XQ7] [0m[92m✓ Got 18 expected tokens[0m
+[33m[tester::#XQ7] [0m[94mCase: decode joins the bytes and reads them as UTF-8[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 104 195 169[0m
+[33m[your_program] [0m[0mhé[0m
+[33m[tester::#XQ7] [0m[92m✓ Got "hé"[0m
+[33m[tester::#XQ7] [0m[94mCase: decode text with multi-byte characters[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 206 179 206 181 206 185 206 172 32 99 111 98 97 108 116[0m
+[33m[your_program] [0m[0mγειά cobalt[0m
+[33m[tester::#XQ7] [0m[92m✓ Got "γειά cobalt"[0m
+[33m[tester::#XQ7] [0m[94mCase: decode a character of four bytes[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 119 97 108 110 117 116 32 240 159 142 137[0m
+[33m[your_program] [0m[0mwalnut 🎉[0m
+[33m[tester::#XQ7] [0m[92m✓ Got "walnut 🎉"[0m
+[33m[tester::#XQ7] [0m[94mCase: spaces at the start and end are kept[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 32 98 117 98 98 108 101 32 32[0m
+[33m[your_program] [0m[0m bubble  [0m
+[33m[tester::#XQ7] [0m[92m✓ Got " bubble  "[0m
+[33m[tester::#XQ7] [0m[94mCase: half a character becomes U+FFFD[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 104 195[0m
+[33m[your_program] [0m[0mh�[0m
+[33m[tester::#XQ7] [0m[92m✓ Got "h�"[0m
+[33m[tester::#XQ7] [0m[94mCase: byte 255 becomes U+FFFD[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 102 97 108 99 111 110 255 109 97 114 98 108 101[0m
+[33m[your_program] [0m[0mfalconmarble[0m
+[33m[tester::#XQ7] [0m[91mExpected "falcon�marble", got "falconmarble"[0m
+[33m[tester::#XQ7] [0m[91mFirst difference at byte #7: expected byte 0xef, got byte 0x6d[0m
+[33m[tester::#XQ7] [0m[91mHint: Your program dropped byte 255. No UTF-8 character uses it, so it becomes U+FFFD (�), as tiktoken's decode does with errors="replace".[0m
+[33m[tester::#XQ7] [0m[91mTest failed[0m

@@ -29,6 +29,15 @@ func testEncodeAndDecodeUTF8(harness *test_case_harness.TestCaseHarness) error {
 	cut := []byte(random.RandomElementFromArray(threeByteWords))[:2]
 	truncated := append(append([]byte(words[0]), cut...), []byte(" "+words[1])...)
 
+	// A four-byte character after a word.
+	fourByteWord, fourByte := randomLowercaseWord(), random.RandomElementFromArray(emoji)
+	fourByteText := fourByteWord + " " + fourByte
+	// Byte 255 is never part of UTF-8, between two words.
+	ffWords := randomDistinctWords(2)
+	ffBytes := append(append([]byte(ffWords[0]), 255), []byte(ffWords[1])...)
+	// Spaces at both ends of the text.
+	padded := strings.Repeat(" ", random.RandomInt(1, 3)) + randomLowercaseWord() + strings.Repeat(" ", random.RandomInt(1, 3))
+
 	latin1 := func(b []byte) string {
 		var out strings.Builder
 		for _, c := range b {
@@ -66,10 +75,35 @@ func testEncodeAndDecodeUTF8(harness *test_case_harness.TestCaseHarness) error {
 			WrongAnswers: []wrongAnswer{{Text: latin1([]byte(decoded)), Hint: latin1Hint}},
 		},
 		DecodeTestCase{
+			Name:     "decode a character of four bytes",
+			Tokens:   byteValues(fourByteText),
+			Expected: fourByteText,
+			WrongAnswers: []wrongAnswer{
+				{Text: fourByteWord + " �", Hint: "Your program replaced a character of four bytes with U+FFFD. Characters from U+10000 on, like emoji, take four bytes in UTF-8, starting with a byte from 240 to 244."},
+				{Text: fourByteWord + " ����", Hint: "Your program replaced each byte of a character of four bytes with U+FFFD. Characters from U+10000 on, like emoji, take four bytes in UTF-8, starting with a byte from 240 to 244."},
+				{Text: latin1([]byte(fourByteText)), Hint: latin1Hint},
+			},
+		},
+		DecodeTestCase{
+			Name:         "spaces at the start and end are kept",
+			Tokens:       byteValues(padded),
+			Expected:     padded,
+			WrongAnswers: []wrongAnswer{{Text: strings.TrimSpace(padded), Hint: "Your program took the spaces off the ends of the text. Print the decoded text exactly, followed by one newline."}},
+		},
+		DecodeTestCase{
 			Name:         "half a character becomes U+FFFD",
 			Tokens:       []int{104, 195},
 			Expected:     "h�",
 			WrongAnswers: []wrongAnswer{{Text: "h", Hint: "Your program dropped the invalid byte. Replace it with U+FFFD (�), as tiktoken's decode does with errors=\"replace\"."}},
+		},
+		DecodeTestCase{
+			Name:     "byte 255 becomes U+FFFD",
+			Tokens:   byteValues(string(ffBytes)),
+			Expected: ffWords[0] + "�" + ffWords[1],
+			WrongAnswers: []wrongAnswer{{
+				Text: ffWords[0] + ffWords[1],
+				Hint: "Your program dropped byte 255. No UTF-8 character uses it, so it becomes U+FFFD (�), as tiktoken's decode does with errors=\"replace\".",
+			}},
 		},
 		DecodeTestCase{
 			Name:     "a cut-off character becomes one U+FFFD",

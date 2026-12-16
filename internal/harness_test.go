@@ -32,6 +32,27 @@ func TestParseTokens(t *testing.T) {
 			t.Errorf("parseTokens(%q) = %v, %v", c.line, tokens, err)
 		}
 	}
+
+	// The error names the id that isn't a plain number, and says why when it's a number written another way.
+	messages := map[string]string{
+		"0104 0101":   `token #1 is "0104", which has a leading zero`,
+		"104 +101":    `token #2 is "+101", which has a sign`,
+		"104 -1":      `token #2 is "-1", which has a sign`,
+		"104 10x":     `token #2 is "10x". Got`,
+		"104,101":     `token #1 is "104,101". Got`,
+		"104  101":    "separated by single spaces",
+		"104 101 ":    "separated by single spaces",
+		"104 101 00":  `token #3 is "00", which has a leading zero`,
+		"[104, 101]":  `token #1 is "[104,"`,
+		"104\n101":    "on one line",
+		"104 0x68 99": `token #2 is "0x68". Got`,
+	}
+	for line, expected := range messages {
+		_, err := parseTokens(line)
+		if err == nil || !strings.Contains(err.Error(), expected) {
+			t.Errorf("parseTokens(%q): expected an error with %q, got %v", line, expected, err)
+		}
+	}
 }
 
 func TestFirstDifference(t *testing.T) {
@@ -179,5 +200,67 @@ func TestSplitExamples(t *testing.T) {
 		if got := c.split(c.text); !slices.Equal(got, c.want) {
 			t.Errorf("split %q: got %q, expected %q", c.text, got, c.want)
 		}
+	}
+}
+
+func TestCutsACharacter(t *testing.T) {
+	v := byteValueVocabulary()
+	v.Add([]byte("f\xc3"), 256)
+	v.Add([]byte("\xc3\xa9"), 257)
+	v.Add([]byte("ca"), 258)
+	if !cutsACharacter([]int{258, 256, 0xa9}, v) {
+		t.Error("ca, f\\xc3, \\xa9 cuts é in two")
+	}
+	if cutsACharacter([]int{258, 'f', 257}, v) {
+		t.Error("ca, f, é cuts no character")
+	}
+}
+
+func TestMergeFromCharacters(t *testing.T) {
+	v := byteValueVocabulary()
+	v.Add([]byte("f\xc3"), 256)
+	v.Add([]byte("\xc3\xa9"), 257)
+	v.Add([]byte("ca"), 258)
+	if got := bytePairMerge([]byte("café"), v); len(got) != 3 || string(got[1]) != "f\xc3" {
+		t.Errorf("bytes merge into %q", got)
+	}
+	if got := mergeFromCharacters("café", v); !slices.Equal(got, []int{258, 'f', 257}) {
+		t.Errorf("mergeFromCharacters(café) = %v", got)
+	}
+	// é's bytes aren't a token here, so a program that starts from characters has no id for it.
+	if got := mergeFromCharacters("café", byteValueVocabulary()); got != nil {
+		t.Errorf("expected nil, got %v", got)
+	}
+}
+
+func TestSpecialTokenMistakes(t *testing.T) {
+	v := cl100kBaseVocabulary()
+	if got := encodeWithoutTail("<|endoftext|> ", v); !slices.Equal(got, []int{100257}) {
+		t.Errorf("encodeWithoutTail = %v", got)
+	}
+	if got := encodeWithoutTail("hello <|endoftext|>", v); got != nil {
+		t.Errorf("expected nil when nothing follows the last special token, got %v", got)
+	}
+	if got := collapseRepeatedSpecialTokens("a<|endoftext|><|endoftext|><|endoftext|>b<|fim_prefix|>"); got != "a<|endoftext|>b<|fim_prefix|>" {
+		t.Errorf("collapseRepeatedSpecialTokens = %q", got)
+	}
+	if got := encodeAllowingSpecial("<|endoftext|><|endoftext|>", v, splitCl100k, cl100kSpecialTokens); !slices.Equal(got, []int{100257, 100257}) {
+		t.Errorf("encodeAllowingSpecial = %v", got)
+	}
+	if got := encodeAllowingSpecial("<|endoftext|> ", v, splitCl100k, cl100kSpecialTokens); !slices.Equal(got, []int{100257, 220}) {
+		t.Errorf("encodeAllowingSpecial = %v", got)
+	}
+}
+
+func TestShuffledRanksFileReadsBack(t *testing.T) {
+	v := byteValueVocabulary()
+	v.Add([]byte("ab"), 256)
+	lines := v.TiktokenLines()
+	if len(lines) != 257 || lines[0] != "AA== 0" || lines[256] != "YWI= 256" {
+		t.Errorf("unexpected lines %q ... %q", lines[0], lines[len(lines)-1])
+	}
+	parsed, err := ParseTiktokenFile([]byte(strings.Join(random.ShuffleArray(lines), "\n")))
+	if err != nil || parsed.MustRank([]byte("ab")) != 256 || parsed.MustRank([]byte{0}) != 0 {
+		t.Errorf("a shuffled file doesn't read back: %v", err)
 	}
 }

@@ -14,10 +14,10 @@ const r50kPattern = `'(?:[sdmt]|ll|ve|re)| ?\p{L}++| ?\p{N}++| ?[^\s\p{L}\p{N}]+
 // cl100kPattern is the pat_str of tiktoken's cl100k_base.
 const cl100kPattern = `'(?i:[sdmt]|ll|ve|re)|[^\r\n\p{L}\p{N}]?+\p{L}++|\p{N}{1,3}+| ?[^\s\p{L}\p{N}]++[\r\n]*+|\s++$|\s*[\r\n]|\s+(?!\S)|\s`
 
-func isLetter(r rune) bool { return unicode.IsLetter(r) }
-func isNumber(r rune) bool { return unicode.IsNumber(r) }
-func isSpace(r rune) bool  { return unicode.IsSpace(r) }
-func isOther(r rune) bool  { return !isSpace(r) && !isLetter(r) && !isNumber(r) }
+func isLetter(r rune) bool     { return unicode.IsLetter(r) }
+func isNumber(r rune) bool     { return unicode.IsNumber(r) }
+func isASCIIDigit(r rune) bool { return r >= '0' && r <= '9' }
+func isSpace(r rune) bool      { return unicode.IsSpace(r) }
 func isNewline(r rune) bool {
 	return r == '\r' || r == '\n'
 }
@@ -41,21 +41,69 @@ func splitWith(text string, match func(rs []rune, i int) int) []string {
 	return pieces
 }
 
-func splitR50k(text string) []string { return splitWith(text, matchR50k) }
+// patternVariant describes a pattern as written, or with one of the changes a learner could make by mistake.
+type patternVariant struct {
+	// isNumber is \p{N}, or [0-9] for a pattern that only knows ASCII digits.
+	isNumber func(rune) bool
+	// ignoreCase is whether contractions match in any case, as (?i:...) makes them.
+	ignoreCase bool
+	// noSpaceBeforeOther leaves out the optional space before punctuation, ` ?` in ` ?[^\s\p{L}\p{N}]++`.
+	noSpaceBeforeOther bool
+}
 
-func splitCl100k(text string) []string { return splitWith(text, matchCl100k) }
+func (p patternVariant) isOther(r rune) bool { return !isSpace(r) && !isLetter(r) && !p.isNumber(r) }
 
-func matchR50k(rs []rune, i int) int {
+var (
+	r50kVariant   = patternVariant{isNumber: isNumber}
+	cl100kVariant = patternVariant{isNumber: isNumber, ignoreCase: true}
+)
+
+func splitR50k(text string) []string { return splitWith(text, r50kVariant.matchR50k) }
+
+func splitCl100k(text string) []string { return splitWith(text, cl100kVariant.matchCl100k) }
+
+// Patterns with a mistake in them, which the stages make sure give other tokens than the real ones.
+
+// splitR50kASCIIDigits is GPT-2's pattern with [0-9] for \p{N}.
+func splitR50kASCIIDigits(text string) []string {
+	return splitWith(text, patternVariant{isNumber: isASCIIDigit}.matchR50k)
+}
+
+// splitR50kNoSpaceBeforePunctuation is GPT-2's pattern with [^\s\p{L}\p{N}]++ for ` ?[^\s\p{L}\p{N}]++`.
+func splitR50kNoSpaceBeforePunctuation(text string) []string {
+	return splitWith(text, patternVariant{isNumber: isNumber, noSpaceBeforeOther: true}.matchR50k)
+}
+
+// splitR50kIgnoreCase is GPT-2's pattern with its contractions matched in any case, as cl100k_base's are.
+func splitR50kIgnoreCase(text string) []string {
+	return splitWith(text, patternVariant{isNumber: isNumber, ignoreCase: true}.matchR50k)
+}
+
+// splitCl100kASCIIDigits is cl100k_base's pattern with [0-9] for \p{N}.
+func splitCl100kASCIIDigits(text string) []string {
+	return splitWith(text, patternVariant{isNumber: isASCIIDigit, ignoreCase: true}.matchCl100k)
+}
+
+// splitCl100kMatchCase is cl100k_base's pattern with its contractions matched in lowercase only, as GPT-2's are.
+func splitCl100kMatchCase(text string) []string {
+	return splitWith(text, patternVariant{isNumber: isNumber}.matchCl100k)
+}
+
+func (p patternVariant) matchR50k(rs []rune, i int) int {
 	// '(?:[sdmt]|ll|ve|re)
-	if n := contractionLength(rs, i, false); n > 0 {
+	if n := contractionLength(rs, i, p.ignoreCase); n > 0 {
 		return n
 	}
 	// ` ?\p{L}++`, ` ?\p{N}++` and ` ?[^\s\p{L}\p{N}]++`
-	start := i
+	afterSpace := i
 	if rs[i] == ' ' && i+1 < len(rs) {
-		start = i + 1
+		afterSpace = i + 1
 	}
-	for _, class := range []func(rune) bool{isLetter, isNumber, isOther} {
+	for k, class := range []func(rune) bool{isLetter, p.isNumber, p.isOther} {
+		start := afterSpace
+		if k == 2 && p.noSpaceBeforeOther {
+			start = i
+		}
 		if n := runLength(rs, start, class); n > 0 {
 			return start - i + n
 		}
@@ -63,9 +111,10 @@ func matchR50k(rs []rune, i int) int {
 	return whitespaceLength(rs, i, false)
 }
 
-func matchCl100k(rs []rune, i int) int {
+func (p patternVariant) matchCl100k(rs []rune, i int) int {
+	isNumber, isOther := p.isNumber, p.isOther
 	// '(?i:[sdmt]|ll|ve|re)
-	if n := contractionLength(rs, i, true); n > 0 {
+	if n := contractionLength(rs, i, p.ignoreCase); n > 0 {
 		return n
 	}
 	// [^\r\n\p{L}\p{N}]?+\p{L}++

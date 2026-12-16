@@ -1,7 +1,7 @@
 Debug = true
 
 [33m[tester::#JG9] [0m[94mRunning tests for Stage #JG9 (jg9)[0m
-[33m[tester::#JG9] [0m[94mWrote /tmp/tokenizer-3785032224/mango.tiktoken with 264 tokens. Its tokens of more than one byte:[0m
+[33m[tester::#JG9] [0m[94mWrote /tmp/tokenizer-283017380/apple.tiktoken with 264 tokens, in a random order. Its tokens of more than one byte:[0m
 [33m[tester::#JG9] [0m[94m  256 "ck"[0m
 [33m[tester::#JG9] [0m[94m  257 "et"[0m
 [33m[tester::#JG9] [0m[94m  258 "ock"[0m
@@ -11,18 +11,280 @@ Debug = true
 [33m[tester::#JG9] [0m[94m  262 "per"[0m
 [33m[tester::#JG9] [0m[94m  263 "zipper"[0m
 [33m[tester::#JG9] [0m[94mCase: a word that's itself a token[0m
-[33m[tester::#JG9] [0m[94m$ ./your_program.sh encode --ranks /tmp/tokenizer-3785032224/mango.tiktoken zipper[0m
+[33m[tester::#JG9] [0m[94m$ ./your_program.sh encode --ranks /tmp/tokenizer-283017380/apple.tiktoken zipper[0m
 [33m[your_program] [0m[0m263[0m
 [33m[tester::#JG9] [0m[92m✓ Got 1 expected token[0m
-[33m[tester::#JG9] [0m[94mWrote /tmp/tokenizer-3785032224/banana.tiktoken with 261 tokens. Its tokens of more than one byte:[0m
+[33m[tester::#JG9] [0m[94mWrote /tmp/tokenizer-283017380/strawberry.tiktoken with 261 tokens, in a random order. Its tokens of more than one byte:[0m
 [33m[tester::#JG9] [0m[94m  256 "ow"[0m
 [33m[tester::#JG9] [0m[94m  257 "ad"[0m
 [33m[tester::#JG9] [0m[94m  258 "ead"[0m
 [33m[tester::#JG9] [0m[94m  259 "me"[0m
 [33m[tester::#JG9] [0m[94m  260 "dow"[0m
 [33m[tester::#JG9] [0m[94mCase: the pair with the lowest rank merges first[0m
-[33m[tester::#JG9] [0m[94m$ ./your_program.sh encode --ranks /tmp/tokenizer-3785032224/banana.tiktoken meadow[0m
+[33m[tester::#JG9] [0m[94m$ ./your_program.sh encode --ranks /tmp/tokenizer-283017380/strawberry.tiktoken meadow[0m
 [33m[your_program] [0m[0m259 257 256[0m
+[33m[tester::#JG9] [0m[94mTo rebuild strawberry.tiktoken, save these 261 lines to it, in this order:[0m
+[33m[tester::#JG9] [0m[0mmg== 208[0m
+[33m[tester::#JG9] [0m[0mog== 142[0m
+[33m[tester::#JG9] [0m[0muw== 65[0m
+[33m[tester::#JG9] [0m[0m4A== 66[0m
+[33m[tester::#JG9] [0m[0m2Q== 80[0m
+[33m[tester::#JG9] [0m[0m6w== 134[0m
+[33m[tester::#JG9] [0m[0m1w== 111[0m
+[33m[tester::#JG9] [0m[0mfg== 189[0m
+[33m[tester::#JG9] [0m[0m7g== 188[0m
+[33m[tester::#JG9] [0m[0maQ== 218[0m
+[33m[tester::#JG9] [0m[0mNw== 27[0m
+[33m[tester::#JG9] [0m[0mdg== 190[0m
+[33m[tester::#JG9] [0m[0mBw== 240[0m
+[33m[tester::#JG9] [0m[0mKw== 99[0m
+[33m[tester::#JG9] [0m[0mwA== 83[0m
+[33m[tester::#JG9] [0m[0mSQ== 12[0m
+[33m[tester::#JG9] [0m[0mng== 113[0m
+[33m[tester::#JG9] [0m[0mvg== 177[0m
+[33m[tester::#JG9] [0m[0mIw== 237[0m
+[33m[tester::#JG9] [0m[0mPA== 222[0m
+[33m[tester::#JG9] [0m[0mXw== 103[0m
+[33m[tester::#JG9] [0m[0mYw== 247[0m
+[33m[tester::#JG9] [0m[0mcQ== 100[0m
+[33m[tester::#JG9] [0m[0mbWU= 259[0m
+[33m[tester::#JG9] [0m[0m8g== 52[0m
+[33m[tester::#JG9] [0m[0mZWFk 258[0m
+[33m[tester::#JG9] [0m[0mYWQ= 257[0m
+[33m[tester::#JG9] [0m[0mDQ== 209[0m
+[33m[tester::#JG9] [0m[0mRg== 53[0m
+[33m[tester::#JG9] [0m[0mrw== 54[0m
+[33m[tester::#JG9] [0m[0mFg== 74[0m
+[33m[tester::#JG9] [0m[0mEA== 73[0m
+[33m[tester::#JG9] [0m[0mVw== 61[0m
+[33m[tester::#JG9] [0m[0mAA== 133[0m
+[33m[tester::#JG9] [0m[0mgw== 128[0m
+[33m[tester::#JG9] [0m[0m7A== 6[0m
+[33m[tester::#JG9] [0m[0mww== 229[0m
+[33m[tester::#JG9] [0m[0mMQ== 69[0m
+[33m[tester::#JG9] [0m[0m3g== 251[0m
+[33m[tester::#JG9] [0m[0mPw== 153[0m
+[33m[tester::#JG9] [0m[0m1g== 19[0m
+[33m[tester::#JG9] [0m[0mrQ== 116[0m
+[33m[tester::#JG9] [0m[0mGQ== 235[0m
+[33m[tester::#JG9] [0m[0m0A== 163[0m
+[33m[tester::#JG9] [0m[0mOw== 230[0m
+[33m[tester::#JG9] [0m[0m4g== 72[0m
+[33m[tester::#JG9] [0m[0mUA== 131[0m
+[33m[tester::#JG9] [0m[0mCQ== 246[0m
+[33m[tester::#JG9] [0m[0m/w== 254[0m
+[33m[tester::#JG9] [0m[0meQ== 114[0m
+[33m[tester::#JG9] [0m[0mAw== 4[0m
+[33m[tester::#JG9] [0m[0mlw== 143[0m
+[33m[tester::#JG9] [0m[0mvQ== 67[0m
+[33m[tester::#JG9] [0m[0m8w== 159[0m
+[33m[tester::#JG9] [0m[0mQA== 64[0m
+[33m[tester::#JG9] [0m[0mjg== 68[0m
+[33m[tester::#JG9] [0m[0mdw== 82[0m
+[33m[tester::#JG9] [0m[0m4Q== 60[0m
+[33m[tester::#JG9] [0m[0mnw== 78[0m
+[33m[tester::#JG9] [0m[0m7Q== 204[0m
+[33m[tester::#JG9] [0m[0mrg== 56[0m
+[33m[tester::#JG9] [0m[0mzQ== 241[0m
+[33m[tester::#JG9] [0m[0mLw== 34[0m
+[33m[tester::#JG9] [0m[0mcw== 122[0m
+[33m[tester::#JG9] [0m[0myA== 36[0m
+[33m[tester::#JG9] [0m[0mWg== 124[0m
+[33m[tester::#JG9] [0m[0mHw== 7[0m
+[33m[tester::#JG9] [0m[0mTA== 23[0m
+[33m[tester::#JG9] [0m[0mZg== 130[0m
+[33m[tester::#JG9] [0m[0m6A== 45[0m
+[33m[tester::#JG9] [0m[0mCw== 181[0m
+[33m[tester::#JG9] [0m[0mHQ== 125[0m
+[33m[tester::#JG9] [0m[0mGA== 109[0m
+[33m[tester::#JG9] [0m[0mJw== 37[0m
+[33m[tester::#JG9] [0m[0mSg== 149[0m
+[33m[tester::#JG9] [0m[0msg== 157[0m
+[33m[tester::#JG9] [0m[0mQg== 148[0m
+[33m[tester::#JG9] [0m[0mbA== 185[0m
+[33m[tester::#JG9] [0m[0mFA== 43[0m
+[33m[tester::#JG9] [0m[0mLQ== 62[0m
+[33m[tester::#JG9] [0m[0mVA== 219[0m
+[33m[tester::#JG9] [0m[0mSA== 44[0m
+[33m[tester::#JG9] [0m[0mKA== 194[0m
+[33m[tester::#JG9] [0m[0mNQ== 151[0m
+[33m[tester::#JG9] [0m[0mIA== 146[0m
+[33m[tester::#JG9] [0m[0m0w== 40[0m
+[33m[tester::#JG9] [0m[0mMw== 236[0m
+[33m[tester::#JG9] [0m[0mOQ== 232[0m
+[33m[tester::#JG9] [0m[0mrA== 239[0m
+[33m[tester::#JG9] [0m[0mQQ== 97[0m
+[33m[tester::#JG9] [0m[0maA== 63[0m
+[33m[tester::#JG9] [0m[0m2g== 79[0m
+[33m[tester::#JG9] [0m[0mUg== 132[0m
+[33m[tester::#JG9] [0m[0mxw== 224[0m
+[33m[tester::#JG9] [0m[0mZw== 48[0m
+[33m[tester::#JG9] [0m[0mHA== 139[0m
+[33m[tester::#JG9] [0m[0m5w== 199[0m
+[33m[tester::#JG9] [0m[0mEQ== 106[0m
+[33m[tester::#JG9] [0m[0mxg== 107[0m
+[33m[tester::#JG9] [0m[0mXQ== 137[0m
+[33m[tester::#JG9] [0m[0mMg== 121[0m
+[33m[tester::#JG9] [0m[0mLg== 207[0m
+[33m[tester::#JG9] [0m[0m+w== 81[0m
+[33m[tester::#JG9] [0m[0mCg== 141[0m
+[33m[tester::#JG9] [0m[0mqg== 144[0m
+[33m[tester::#JG9] [0m[0m/A== 200[0m
+[33m[tester::#JG9] [0m[0moA== 87[0m
+[33m[tester::#JG9] [0m[0msw== 71[0m
+[33m[tester::#JG9] [0m[0mYg== 33[0m
+[33m[tester::#JG9] [0m[0mlg== 195[0m
+[33m[tester::#JG9] [0m[0mBg== 182[0m
+[33m[tester::#JG9] [0m[0mqA== 91[0m
+[33m[tester::#JG9] [0m[0m5g== 253[0m
+[33m[tester::#JG9] [0m[0m9Q== 238[0m
+[33m[tester::#JG9] [0m[0mOA== 104[0m
+[33m[tester::#JG9] [0m[0m+g== 169[0m
+[33m[tester::#JG9] [0m[0mpw== 2[0m
+[33m[tester::#JG9] [0m[0mzg== 35[0m
+[33m[tester::#JG9] [0m[0mbQ== 184[0m
+[33m[tester::#JG9] [0m[0mAg== 16[0m
+[33m[tester::#JG9] [0m[0mMA== 206[0m
+[33m[tester::#JG9] [0m[0mTw== 17[0m
+[33m[tester::#JG9] [0m[0mqw== 202[0m
+[33m[tester::#JG9] [0m[0mGg== 155[0m
+[33m[tester::#JG9] [0m[0mjA== 85[0m
+[33m[tester::#JG9] [0m[0mkw== 147[0m
+[33m[tester::#JG9] [0m[0m1Q== 183[0m
+[33m[tester::#JG9] [0m[0mfA== 22[0m
+[33m[tester::#JG9] [0m[0mhQ== 179[0m
+[33m[tester::#JG9] [0m[0mnQ== 174[0m
+[33m[tester::#JG9] [0m[0mag== 140[0m
+[33m[tester::#JG9] [0m[0mCA== 126[0m
+[33m[tester::#JG9] [0m[0m5Q== 46[0m
+[33m[tester::#JG9] [0m[0mNA== 138[0m
+[33m[tester::#JG9] [0m[0m7w== 150[0m
+[33m[tester::#JG9] [0m[0mqQ== 129[0m
+[33m[tester::#JG9] [0m[0mbw== 231[0m
+[33m[tester::#JG9] [0m[0maw== 165[0m
+[33m[tester::#JG9] [0m[0mtg== 76[0m
+[33m[tester::#JG9] [0m[0mpQ== 145[0m
+[33m[tester::#JG9] [0m[0mBQ== 30[0m
+[33m[tester::#JG9] [0m[0m9A== 21[0m
+[33m[tester::#JG9] [0m[0mzw== 14[0m
+[33m[tester::#JG9] [0m[0mxQ== 198[0m
+[33m[tester::#JG9] [0m[0m0g== 187[0m
+[33m[tester::#JG9] [0m[0mhw== 105[0m
+[33m[tester::#JG9] [0m[0mUQ== 210[0m
+[33m[tester::#JG9] [0m[0mkQ== 58[0m
+[33m[tester::#JG9] [0m[0msQ== 59[0m
+[33m[tester::#JG9] [0m[0mYQ== 8[0m
+[33m[tester::#JG9] [0m[0mb3c= 256[0m
+[33m[tester::#JG9] [0m[0mbg== 196[0m
+[33m[tester::#JG9] [0m[0mGw== 191[0m
+[33m[tester::#JG9] [0m[0mAQ== 92[0m
+[33m[tester::#JG9] [0m[0myw== 225[0m
+[33m[tester::#JG9] [0m[0mJg== 215[0m
+[33m[tester::#JG9] [0m[0mZQ== 171[0m
+[33m[tester::#JG9] [0m[0mmA== 117[0m
+[33m[tester::#JG9] [0m[0mRw== 243[0m
+[33m[tester::#JG9] [0m[0mFQ== 248[0m
+[33m[tester::#JG9] [0m[0mIg== 29[0m
+[33m[tester::#JG9] [0m[0miA== 3[0m
+[33m[tester::#JG9] [0m[0mug== 245[0m
+[33m[tester::#JG9] [0m[0mtw== 216[0m
+[33m[tester::#JG9] [0m[0m+Q== 102[0m
+[33m[tester::#JG9] [0m[0mEg== 31[0m
+[33m[tester::#JG9] [0m[0mWw== 119[0m
+[33m[tester::#JG9] [0m[0mNg== 161[0m
+[33m[tester::#JG9] [0m[0mkg== 28[0m
+[33m[tester::#JG9] [0m[0mzA== 42[0m
+[33m[tester::#JG9] [0m[0muA== 244[0m
+[33m[tester::#JG9] [0m[0mDA== 89[0m
+[33m[tester::#JG9] [0m[0mLA== 9[0m
+[33m[tester::#JG9] [0m[0m3A== 156[0m
+[33m[tester::#JG9] [0m[0mwQ== 77[0m
+[33m[tester::#JG9] [0m[0m4w== 255[0m
+[33m[tester::#JG9] [0m[0m3Q== 70[0m
+[33m[tester::#JG9] [0m[0moQ== 123[0m
+[33m[tester::#JG9] [0m[0meg== 197[0m
+[33m[tester::#JG9] [0m[0m8A== 160[0m
+[33m[tester::#JG9] [0m[0mxA== 201[0m
+[33m[tester::#JG9] [0m[0mhg== 0[0m
+[33m[tester::#JG9] [0m[0mTQ== 39[0m
+[33m[tester::#JG9] [0m[0mZA== 11[0m
+[33m[tester::#JG9] [0m[0mgA== 227[0m
+[33m[tester::#JG9] [0m[0mWQ== 57[0m
+[33m[tester::#JG9] [0m[0m6Q== 10[0m
+[33m[tester::#JG9] [0m[0mEw== 220[0m
+[33m[tester::#JG9] [0m[0mkA== 90[0m
+[33m[tester::#JG9] [0m[0mvA== 226[0m
+[33m[tester::#JG9] [0m[0mUw== 234[0m
+[33m[tester::#JG9] [0m[0mig== 25[0m
+[33m[tester::#JG9] [0m[0m9w== 192[0m
+[33m[tester::#JG9] [0m[0mZG93 260[0m
+[33m[tester::#JG9] [0m[0mwg== 180[0m
+[33m[tester::#JG9] [0m[0m0Q== 164[0m
+[33m[tester::#JG9] [0m[0m9g== 108[0m
+[33m[tester::#JG9] [0m[0m+A== 173[0m
+[33m[tester::#JG9] [0m[0mgg== 75[0m
+[33m[tester::#JG9] [0m[0mIQ== 205[0m
+[33m[tester::#JG9] [0m[0mXA== 175[0m
+[33m[tester::#JG9] [0m[0mSw== 1[0m
+[33m[tester::#JG9] [0m[0mXg== 84[0m
+[33m[tester::#JG9] [0m[0mlQ== 166[0m
+[33m[tester::#JG9] [0m[0mDw== 223[0m
+[33m[tester::#JG9] [0m[0mpg== 88[0m
+[33m[tester::#JG9] [0m[0mOg== 127[0m
+[33m[tester::#JG9] [0m[0m5A== 168[0m
+[33m[tester::#JG9] [0m[0mdA== 50[0m
+[33m[tester::#JG9] [0m[0m/g== 41[0m
+[33m[tester::#JG9] [0m[0myg== 162[0m
+[33m[tester::#JG9] [0m[0mgQ== 178[0m
+[33m[tester::#JG9] [0m[0mPg== 252[0m
+[33m[tester::#JG9] [0m[0mmw== 118[0m
+[33m[tester::#JG9] [0m[0mcA== 172[0m
+[33m[tester::#JG9] [0m[0mWA== 242[0m
+[33m[tester::#JG9] [0m[0mvw== 228[0m
+[33m[tester::#JG9] [0m[0miQ== 170[0m
+[33m[tester::#JG9] [0m[0mew== 217[0m
+[33m[tester::#JG9] [0m[0m/Q== 212[0m
+[33m[tester::#JG9] [0m[0mKg== 250[0m
+[33m[tester::#JG9] [0m[0mfQ== 101[0m
+[33m[tester::#JG9] [0m[0mjw== 15[0m
+[33m[tester::#JG9] [0m[0mmQ== 158[0m
+[33m[tester::#JG9] [0m[0mVg== 5[0m
+[33m[tester::#JG9] [0m[0m6g== 193[0m
+[33m[tester::#JG9] [0m[0mcg== 120[0m
+[33m[tester::#JG9] [0m[0m1A== 110[0m
+[33m[tester::#JG9] [0m[0mJA== 167[0m
+[33m[tester::#JG9] [0m[0mVQ== 49[0m
+[33m[tester::#JG9] [0m[0m2A== 249[0m
+[33m[tester::#JG9] [0m[0msA== 86[0m
+[33m[tester::#JG9] [0m[0mPQ== 94[0m
+[33m[tester::#JG9] [0m[0mYA== 24[0m
+[33m[tester::#JG9] [0m[0mQw== 214[0m
+[33m[tester::#JG9] [0m[0mjQ== 136[0m
+[33m[tester::#JG9] [0m[0m2w== 176[0m
+[33m[tester::#JG9] [0m[0mRA== 154[0m
+[33m[tester::#JG9] [0m[0mhA== 213[0m
+[33m[tester::#JG9] [0m[0miw== 221[0m
+[33m[tester::#JG9] [0m[0mTg== 26[0m
+[33m[tester::#JG9] [0m[0mow== 93[0m
+[33m[tester::#JG9] [0m[0myQ== 18[0m
+[33m[tester::#JG9] [0m[0muQ== 233[0m
+[33m[tester::#JG9] [0m[0m8Q== 32[0m
+[33m[tester::#JG9] [0m[0mRQ== 112[0m
+[33m[tester::#JG9] [0m[0mlA== 115[0m
+[33m[tester::#JG9] [0m[0mKQ== 47[0m
+[33m[tester::#JG9] [0m[0mFw== 135[0m
+[33m[tester::#JG9] [0m[0mnA== 203[0m
+[33m[tester::#JG9] [0m[0meA== 211[0m
+[33m[tester::#JG9] [0m[0mDg== 55[0m
+[33m[tester::#JG9] [0m[0mHg== 186[0m
+[33m[tester::#JG9] [0m[0mpA== 98[0m
+[33m[tester::#JG9] [0m[0mtQ== 20[0m
+[33m[tester::#JG9] [0m[0mJQ== 152[0m
+[33m[tester::#JG9] [0m[0m3w== 51[0m
+[33m[tester::#JG9] [0m[0mfw== 96[0m
+[33m[tester::#JG9] [0m[0mtA== 95[0m
+[33m[tester::#JG9] [0m[0mdQ== 13[0m
+[33m[tester::#JG9] [0m[0mBA== 38[0m
 [33m[tester::#JG9] [0m[91mExpected 3 tokens: 184 258 256[0m
 [33m[tester::#JG9] [0m[91mGot 3 tokens: 259 257 256[0m
 [33m[tester::#JG9] [0m[91mFirst difference at token #1: expected 184 ("m"), got 259 ("me")[0m

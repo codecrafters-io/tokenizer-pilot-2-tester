@@ -54,6 +54,10 @@ func testReadARanksFile(harness *test_case_harness.TestCaseHarness) error {
 	merged := append(ranksOf(t.parts, v), v.MustRank([]byte(" ")), v.MustRank([]byte(t.word)))
 	spelled := encodeBytesOneByOne([]byte(t.spelled), v)
 	splitTokens := []int{v.MustRank([]byte(t.splitParts[0])), v.MustRank([]byte(t.splitParts[1]))}
+	// The token that ends partway through a character, then a space and a word: the character is cut off.
+	cutOffTokens := []int{v.MustRank([]byte(t.splitParts[0])), v.MustRank([]byte(" ")), v.MustRank([]byte(t.word))}
+	cutOffBytes := []byte(t.splitParts[0] + " " + t.word)
+	complete := t.splitParts[0][:len(t.splitParts[0])-1]
 
 	return runTestCases(program, harness.Logger, []testCase{
 		DecodeTestCase{
@@ -78,6 +82,16 @@ func testReadARanksFile(harness *test_case_harness.TestCaseHarness) error {
 			WrongAnswers: []wrongAnswer{byteValueMistake(splitTokens, v), {
 				Text: perTokenText(splitTokens, v),
 				Hint: "Your program decoded each token to text on its own. Join all the tokens' bytes first, then decode them as UTF-8.",
+			}},
+		},
+		DecodeTestCase{
+			Name:     "invalid UTF-8 from a ranks file becomes U+FFFD",
+			Options:  options,
+			Tokens:   cutOffTokens,
+			Expected: lossyUTF8(cutOffBytes),
+			WrongAnswers: []wrongAnswer{byteValueMistake(cutOffTokens, v), {
+				Text: complete + " " + t.word,
+				Hint: "Your program dropped the byte that starts a cut-off character. Replace it with U+FFFD (�), as decode does without --ranks.",
 			}},
 		},
 	})
