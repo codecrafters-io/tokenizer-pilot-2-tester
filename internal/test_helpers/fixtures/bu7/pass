@@ -1,0 +1,225 @@
+Debug = true
+
+[33m[tester::#BU7] [0m[94mRunning tests for Stage #BU7 (bu7)[0m
+[33m[tester::#BU7] [0m[94mWrote /tmp/tokenizer-2105405227/pineapple.tiktoken with 269 tokens. Its tokens of more than one byte:[0m
+[33m[tester::#BU7] [0m[94m  256 "r "[0m
+[33m[tester::#BU7] [0m[94m  257 "r r"[0m
+[33m[tester::#BU7] [0m[94m  258 "ip"[0m
+[33m[tester::#BU7] [0m[94m  259 "zip"[0m
+[33m[tester::#BU7] [0m[94m  260 "er"[0m
+[33m[tester::#BU7] [0m[94m  261 "per"[0m
+[33m[tester::#BU7] [0m[94m  262 "zipper"[0m
+[33m[tester::#BU7] [0m[94m  263 "oc"[0m
+[33m[tester::#BU7] [0m[94m  264 "roc"[0m
+[33m[tester::#BU7] [0m[94m  265 "et"[0m
+[33m[tester::#BU7] [0m[94m  266 "ket"[0m
+[33m[tester::#BU7] [0m[94m  267 "rocket"[0m
+[33m[tester::#BU7] [0m[94m  268 " rocket"[0m
+[33m[tester::#BU7] [0m[94mGPT-2's pattern splits the text into "zipper", " rocket"[0m
+[33m[tester::#BU7] [0m[94mCase: no token crosses a word boundary[0m
+[33m[tester::#BU7] [0m[94m$ ./your_program.sh encode --ranks /tmp/tokenizer-2105405227/pineapple.tiktoken 'zipper rocket'[0m
+[33m[your_program] [0m[0m262 268[0m
+[33m[tester::#BU7] [0m[92m✓ Got 2 expected tokens[0m
+[33m[tester::#BU7] [0m[94mWrote /tmp/tokenizer-2105405227/pear.tiktoken with 268 tokens. Its tokens of more than one byte:[0m
+[33m[tester::#BU7] [0m[94m  256 "n'"[0m
+[33m[tester::#BU7] [0m[94m  257 "l "[0m
+[33m[tester::#BU7] [0m[94m  258 "8&"[0m
+[33m[tester::#BU7] [0m[94m  259 "on"[0m
+[33m[tester::#BU7] [0m[94m  260 "lc"[0m
+[33m[tester::#BU7] [0m[94m  261 "fa"[0m
+[33m[tester::#BU7] [0m[94m  262 "lcon"[0m
+[33m[tester::#BU7] [0m[94m  263 "falcon"[0m
+[33m[tester::#BU7] [0m[94m  264 "'l"[0m
+[33m[tester::#BU7] [0m[94m  265 "'ll"[0m
+[33m[tester::#BU7] [0m[94m  266 "78"[0m
+[33m[tester::#BU7] [0m[94m  267 " 78"[0m
+[33m[tester::#BU7] [0m[94mGPT-2's pattern splits the text into "falcon", "'ll", " 78", "&"[0m
+[33m[tester::#BU7] [0m[94mCase: contractions, numbers and punctuation are pieces of their own[0m
+[33m[tester::#BU7] [0m[94m$ ./your_program.sh encode --ranks /tmp/tokenizer-2105405227/pear.tiktoken 'falcon'\''ll 78&'[0m
+[33m[your_program] [0m[0m263 265 267 127[0m
+[33m[tester::#BU7] [0m[92m✓ Got 4 expected tokens[0m
+[33m[tester::#BU7] [0m[94mWrote /tmp/tokenizer-2105405227/banana.tiktoken with 269 tokens. Its tokens of more than one byte:[0m
+[33m[tester::#BU7] [0m[94m  256 "  "[0m
+[33m[tester::#BU7] [0m[94m  257 "    "[0m
+[33m[tester::#BU7] [0m[94m  258 "     "[0m
+[33m[tester::#BU7] [0m[94m  259 "or"[0m
+[33m[tester::#BU7] [0m[94m  260 "ar"[0m
+[33m[tester::#BU7] [0m[94m  261 "har"[0m
+[33m[tester::#BU7] [0m[94m  262 "harb"[0m
+[33m[tester::#BU7] [0m[94m  263 "harbor"[0m
+[33m[tester::#BU7] [0m[94m  264 "mar"[0m
+[33m[tester::#BU7] [0m[94m  265 " mar"[0m
+[33m[tester::#BU7] [0m[94m  266 "le"[0m
+[33m[tester::#BU7] [0m[94m  267 " marb"[0m
+[33m[tester::#BU7] [0m[94m  268 " marble"[0m
+[33m[tester::#BU7] [0m[94mGPT-2's pattern splits the text into "harbor", "    ", " marble"[0m
+[33m[tester::#BU7] [0m[94mCase: the last space of a run starts the next word's piece[0m
+[33m[tester::#BU7] [0m[94m$ ./your_program.sh encode --ranks /tmp/tokenizer-2105405227/banana.tiktoken 'harbor     marble'[0m
+[33m[your_program] [0m[0m263 257 268[0m
+[33m[tester::#BU7] [0m[92m✓ Got 3 expected tokens[0m
+[33m[tester::#BU7] [0m[94mWrote /tmp/tokenizer-2105405227/strawberry-80.tiktoken with 303 tokens. Its tokens of more than one byte:[0m
+[33m[tester::#BU7] [0m[94m  256 "e'"[0m
+[33m[tester::#BU7] [0m[94m  257 "d "[0m
+[33m[tester::#BU7] [0m[94m  258 "\x80 "[0m
+[33m[tester::#BU7] [0m[94m  259 "8."[0m
+[33m[tester::#BU7] [0m[94m  260 ".\n"[0m
+[33m[tester::#BU7] [0m[94m  261 "\nm"[0m
+[33m[tester::#BU7] [0m[94m  262 "r "[0m
+[33m[tester::#BU7] [0m[94m  263 "  "[0m
+[33m[tester::#BU7] [0m[94m  264 "t "[0m
+[33m[tester::#BU7] [0m[94m  265 "\xac "[0m
+[33m[tester::#BU7] [0m[94m  266 "nd"[0m
+[33m[tester::#BU7] [0m[94m  267 "and"[0m
+[33m[tester::#BU7] [0m[94m  268 "le"[0m
+[33m[tester::#BU7] [0m[94m  269 "andle"[0m
+[33m[tester::#BU7] [0m[94m  270 "Candle"[0m
+[33m[tester::#BU7] [0m[94m  271 "\xb8\xd1"[0m
+[33m[tester::#BU7] [0m[94m  272 "и\xd1"[0m
+[33m[tester::#BU7] [0m[94m  273 "м"[0m
+[33m[tester::#BU7] [0m[94m  274 "ми\xd1"[0m
+[33m[tester::#BU7] [0m[94m  275 "мир"[0m
+[33m[tester::#BU7] [0m[94m  276 " мир"[0m
+[33m[tester::#BU7] [0m[94m  277 "68"[0m
+[33m[tester::#BU7] [0m[94m  278 "568"[0m
+[33m[tester::#BU7] [0m[94m  279 "24"[0m
+[33m[tester::#BU7] [0m[94m  280 "78"[0m
+[33m[tester::#BU7] [0m[94m  281 "24568"[0m
+[33m[tester::#BU7] [0m[94m  282 "7824568"[0m
+[33m[tester::#BU7] [0m[94m  283 ".."[0m
+[33m[tester::#BU7] [0m[94m  284 "mi"[0m
+[33m[tester::#BU7] [0m[94m  285 "mir"[0m
+[33m[tester::#BU7] [0m[94m  286 "or"[0m
+[33m[tester::#BU7] [0m[94m  287 "mirr"[0m
+[33m[tester::#BU7] [0m[94m  288 "mirror"[0m
+[33m[tester::#BU7] [0m[94m  289 "nu"[0m
+[33m[tester::#BU7] [0m[94m  290 " w"[0m
+[33m[tester::#BU7] [0m[94m  291 "lnu"[0m
+[33m[tester::#BU7] [0m[94m  292 " wa"[0m
+[33m[tester::#BU7] [0m[94m  293 " walnu"[0m
+[33m[tester::#BU7] [0m[94m  294 " walnut"[0m
+[33m[tester::#BU7] [0m[94m  295 "ε"[0m
+[33m[tester::#BU7] [0m[94m  296 " \xce"[0m
+[33m[tester::#BU7] [0m[94m  297 "ι"[0m
+[33m[tester::#BU7] [0m[94m  298 "ά"[0m
+[33m[tester::#BU7] [0m[94m  299 "ει"[0m
+[33m[tester::#BU7] [0m[94m  300 "\xb3ει"[0m
+[33m[tester::#BU7] [0m[94m  301 " γει"[0m
+[33m[tester::#BU7] [0m[94m  302 " γειά"[0m
+[33m[tester::#BU7] [0m[94mGPT-2's pattern splits the text into "Candle", "'d", " мир", " 7824568", "...", "\n", "mirror", " ", " walnut", " γειά", " "[0m
+[33m[tester::#BU7] [0m[94mCase: text with every kind of piece[0m
+[33m[tester::#BU7] [0m[94m$ ./your_program.sh encode --ranks /tmp/tokenizer-2105405227/strawberry-80.tiktoken $'Candle\'d мир 7824568...\nmirror  walnut γειά '[0m
+[33m[your_program] [0m[0m270 25 193 276 116 282 283 85 199 288 116 294 302 116[0m
+[33m[tester::#BU7] [0m[92m✓ Got 14 expected tokens[0m
+[33m[tester::#BU7] [0m[92mTest passed.[0m
+
+[33m[tester::#JG9] [0m[94mRunning tests for Stage #JG9 (jg9)[0m
+[33m[tester::#JG9] [0m[94mWrote /tmp/tokenizer-1080978961/grape.tiktoken with 264 tokens. Its tokens of more than one byte:[0m
+[33m[tester::#JG9] [0m[94m  256 "ju"[0m
+[33m[tester::#JG9] [0m[94m  257 "gl"[0m
+[33m[tester::#JG9] [0m[94m  258 "jun"[0m
+[33m[tester::#JG9] [0m[94m  259 "il"[0m
+[33m[tester::#JG9] [0m[94m  260 "sil"[0m
+[33m[tester::#JG9] [0m[94m  261 "ve"[0m
+[33m[tester::#JG9] [0m[94m  262 "ver"[0m
+[33m[tester::#JG9] [0m[94m  263 "silver"[0m
+[33m[tester::#JG9] [0m[94mCase: a word that's itself a token[0m
+[33m[tester::#JG9] [0m[94m$ ./your_program.sh encode --ranks /tmp/tokenizer-1080978961/grape.tiktoken silver[0m
+[33m[your_program] [0m[0m263[0m
+[33m[tester::#JG9] [0m[92m✓ Got 1 expected token[0m
+[33m[tester::#JG9] [0m[94mWrote /tmp/tokenizer-1080978961/orange.tiktoken with 262 tokens. Its tokens of more than one byte:[0m
+[33m[tester::#JG9] [0m[94m  256 "ro"[0m
+[33m[tester::#JG9] [0m[94m  257 "ror"[0m
+[33m[tester::#JG9] [0m[94m  258 "rror"[0m
+[33m[tester::#JG9] [0m[94m  259 "mi"[0m
+[33m[tester::#JG9] [0m[94m  260 "mir"[0m
+[33m[tester::#JG9] [0m[94m  261 "mirr"[0m
+[33m[tester::#JG9] [0m[94mCase: the pair with the lowest rank merges first[0m
+[33m[tester::#JG9] [0m[94m$ ./your_program.sh encode --ranks /tmp/tokenizer-1080978961/orange.tiktoken mirror[0m
+[33m[your_program] [0m[0m259 258[0m
+[33m[tester::#JG9] [0m[92m✓ Got 2 expected tokens[0m
+[33m[tester::#JG9] [0m[94mWrote /tmp/tokenizer-1080978961/orange-32.tiktoken with 262 tokens. Its tokens of more than one byte:[0m
+[33m[tester::#JG9] [0m[94m  256 "ol"[0m
+[33m[tester::#JG9] [0m[94m  257 "oll"[0m
+[33m[tester::#JG9] [0m[94m  258 "holl"[0m
+[33m[tester::#JG9] [0m[94m  259 "ow"[0m
+[33m[tester::#JG9] [0m[94m  260 "hollow"[0m
+[33m[tester::#JG9] [0m[94m  261 "cc"[0m
+[33m[tester::#JG9] [0m[94mCase: on a tie, the leftmost pair merges[0m
+[33m[tester::#JG9] [0m[94m$ ./your_program.sh encode --ranks /tmp/tokenizer-1080978961/orange-32.tiktoken ccc[0m
+[33m[your_program] [0m[0m261 204[0m
+[33m[tester::#JG9] [0m[92m✓ Got 2 expected tokens[0m
+[33m[tester::#JG9] [0m[92mTest passed.[0m
+
+[33m[tester::#IQ1] [0m[94mRunning tests for Stage #IQ1 (iq1)[0m
+[33m[tester::#IQ1] [0m[94mWrote /tmp/tokenizer-3910775924/grape.tiktoken with 268 tokens. Its tokens of more than one byte:[0m
+[33m[tester::#IQ1] [0m[94m  256 "rd"[0m
+[33m[tester::#IQ1] [0m[94m  257 "ard"[0m
+[33m[tester::#IQ1] [0m[94m  258 "en"[0m
+[33m[tester::#IQ1] [0m[94m  259 "arden"[0m
+[33m[tester::#IQ1] [0m[94m  260 "garden"[0m
+[33m[tester::#IQ1] [0m[94m  261 "e\xc3"[0m
+[33m[tester::#IQ1] [0m[94m  262 "al"[0m
+[33m[tester::#IQ1] [0m[94m  263 "jal"[0m
+[33m[tester::#IQ1] [0m[94m  264 "jala"[0m
+[33m[tester::#IQ1] [0m[94m  265 "pe\xc3"[0m
+[33m[tester::#IQ1] [0m[94m  266 "jalape\xc3"[0m
+[33m[tester::#IQ1] [0m[94m  267 "\xb1o"[0m
+[33m[tester::#IQ1] [0m[94mCase: tokens of more than one byte[0m
+[33m[tester::#IQ1] [0m[94m$ ./your_program.sh decode --ranks /tmp/tokenizer-3910775924/grape.tiktoken 142 259 108 260[0m
+[33m[your_program] [0m[0mgarden garden[0m
+[33m[tester::#IQ1] [0m[92m✓ Got "garden garden"[0m
+[33m[tester::#IQ1] [0m[94mCase: single bytes have the file's ranks, not their byte values[0m
+[33m[tester::#IQ1] [0m[94m$ ./your_program.sh decode --ranks /tmp/tokenizer-3910775924/grape.tiktoken 69 156 227 226 127 48 23[0m
+[33m[your_program] [0m[0mSilver![0m
+[33m[tester::#IQ1] [0m[92m✓ Got "Silver!"[0m
+[33m[tester::#IQ1] [0m[94mCase: a token that ends partway through a character[0m
+[33m[tester::#IQ1] [0m[94m$ ./your_program.sh decode --ranks /tmp/tokenizer-3910775924/grape.tiktoken 266 267[0m
+[33m[your_program] [0m[0mjalapeño[0m
+[33m[tester::#IQ1] [0m[92m✓ Got "jalapeño"[0m
+[33m[tester::#IQ1] [0m[92mTest passed.[0m
+
+[33m[tester::#XQ7] [0m[94mRunning tests for Stage #XQ7 (xq7)[0m
+[33m[tester::#XQ7] [0m[94mCase: é takes two bytes[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh encode 'héllo'[0m
+[33m[your_program] [0m[0m104 195 169 108 108 111[0m
+[33m[tester::#XQ7] [0m[92m✓ Got 6 expected tokens[0m
+[33m[tester::#XQ7] [0m[94mCase: characters of three and four bytes[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh encode 'candle 東京 🌍'[0m
+[33m[your_program] [0m[0m99 97 110 100 108 101 32 230 157 177 228 186 172 32 240 159 140 141[0m
+[33m[tester::#XQ7] [0m[92m✓ Got 18 expected tokens[0m
+[33m[tester::#XQ7] [0m[94mCase: decode joins the bytes and reads them as UTF-8[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 104 195 169[0m
+[33m[your_program] [0m[0mhé[0m
+[33m[tester::#XQ7] [0m[92m✓ Got "hé"[0m
+[33m[tester::#XQ7] [0m[94mCase: decode text with multi-byte characters[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 206 179 206 181 206 185 206 172 32 109 101 97 100 111 119[0m
+[33m[your_program] [0m[0mγειά meadow[0m
+[33m[tester::#XQ7] [0m[92m✓ Got "γειά meadow"[0m
+[33m[tester::#XQ7] [0m[94mCase: half a character becomes U+FFFD[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 104 195[0m
+[33m[your_program] [0m[0mh�[0m
+[33m[tester::#XQ7] [0m[92m✓ Got "h�"[0m
+[33m[tester::#XQ7] [0m[94mCase: a cut-off character becomes one U+FFFD[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 102 97 108 99 111 110 236 149 32 109 105 114 114 111 114[0m
+[33m[your_program] [0m[0mfalcon� mirror[0m
+[33m[tester::#XQ7] [0m[92m✓ Got "falcon� mirror"[0m
+[33m[tester::#XQ7] [0m[94mCase: two cut-off characters in a row become two U+FFFD[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 104 195 230 151 105[0m
+[33m[your_program] [0m[0mh��i[0m
+[33m[tester::#XQ7] [0m[92m✓ Got "h��i"[0m
+[33m[tester::#XQ7] [0m[92mTest passed.[0m
+
+[33m[tester::#YM1] [0m[94mRunning tests for Stage #YM1 (ym1)[0m
+[33m[tester::#YM1] [0m[94mCase: one token per byte[0m
+[33m[tester::#YM1] [0m[94m$ ./your_program.sh encode hello[0m
+[33m[your_program] [0m[0m104 101 108 108 111[0m
+[33m[tester::#YM1] [0m[92m✓ Got 5 expected tokens[0m
+[33m[tester::#YM1] [0m[94mCase: spaces and punctuation are bytes too[0m
+[33m[tester::#YM1] [0m[94m$ ./your_program.sh encode 'Bottle,  cookie puzzle!? '[0m
+[33m[your_program] [0m[0m66 111 116 116 108 101 44 32 32 99 111 111 107 105 101 32 112 117 122 122 108 101 33 63 32[0m
+[33m[tester::#YM1] [0m[92m✓ Got 25 expected tokens[0m
+[33m[tester::#YM1] [0m[94mCase: empty text gives an empty line[0m
+[33m[tester::#YM1] [0m[94m$ ./your_program.sh encode ''[0m
+[33m[your_program] [0m[0m[0m
+[33m[tester::#YM1] [0m[92m✓ Got 0 expected tokens[0m
+[33m[tester::#YM1] [0m[92mTest passed.[0m

@@ -1,0 +1,16 @@
+Debug = true
+
+[33m[tester::#FU9] [0m[94mRunning tests for Stage #FU9 (fu9)[0m
+[33m[tester::#FU9] [0m[94mWrote cl100k_base.tiktoken, GPT-4's ranks file, to /tmp/tokenizer-100433200/cl100k_base.tiktoken[0m
+[33m[tester::#FU9] [0m[94mCase: a special token becomes its id[0m
+[33m[tester::#FU9] [0m[94m$ ./your_program.sh encode --encoding cl100k_base --ranks /tmp/tokenizer-100433200/cl100k_base.tiktoken --allowed-special all 'hello <|endoftext|>'[0m
+[33m[your_program] [0m[0m15339 220 100257[0m
+[33m[tester::#FU9] [0m[92m✓ Got 3 expected tokens[0m
+[33m[tester::#FU9] [0m[94mCase: every special token, next to other text[0m
+[33m[tester::#FU9] [0m[94m$ ./your_program.sh encode --encoding cl100k_base --ranks /tmp/tokenizer-100433200/cl100k_base.tiktoken --allowed-special all $'Wizard tunnel<|fim_prefix|>\nlemon <|endoftext|><|fim_suffix|><|endofprompt|> jungle<|fim_middle|>'[0m
+[33m[your_program] [0m[0m64194 26711 100258 198 273 1677 220 100257 100260 100261 45520 100259[0m
+[33m[tester::#FU9] [0m[91mExpected 12 tokens: 64194 26711 100258 198 273 1677 220 100257 100260 100276 45520 100259[0m
+[33m[tester::#FU9] [0m[91mGot 12 tokens: 64194 26711 100258 198 273 1677 220 100257 100260 100261 45520 100259[0m
+[33m[tester::#FU9] [0m[91mFirst difference at token #10: expected 100276 ("<|endofprompt|>"), got 100261 (not in the vocabulary)[0m
+[33m[tester::#FU9] [0m[91mHint: Your program gave <|endofprompt|> the id 100261, the one after <|fim_suffix|>. In cl100k_base, <|endofprompt|> is 100276.[0m
+[33m[tester::#FU9] [0m[91mTest failed[0m

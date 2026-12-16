@@ -1,0 +1,12 @@
+Debug = true
+
+[33m[tester::#FU9] [0m[94mRunning tests for Stage #FU9 (fu9)[0m
+[33m[tester::#FU9] [0m[94mWrote cl100k_base.tiktoken, GPT-4's ranks file, to /tmp/tokenizer-3111193316/cl100k_base.tiktoken[0m
+[33m[tester::#FU9] [0m[94mCase: a special token becomes its id[0m
+[33m[tester::#FU9] [0m[94m$ ./your_program.sh encode --encoding cl100k_base --ranks /tmp/tokenizer-3111193316/cl100k_base.tiktoken --allowed-special all 'hello <|endoftext|>'[0m
+[33m[your_program] [0m[0m15339 83739 8862 728 428 91 29[0m
+[33m[tester::#FU9] [0m[91mExpected 3 tokens: 15339 220 100257[0m
+[33m[tester::#FU9] [0m[91mGot 7 tokens: 15339 83739 8862 728 428 91 29[0m
+[33m[tester::#FU9] [0m[91mFirst difference at token #2: expected 220 (" "), got 83739 (" <|")[0m
+[33m[tester::#FU9] [0m[91mHint: Your program encoded the special tokens as ordinary text. With --allowed-special all, each special token becomes its own id.[0m
+[33m[tester::#FU9] [0m[91mTest failed[0m

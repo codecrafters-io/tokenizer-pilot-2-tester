@@ -1,0 +1,16 @@
+Debug = true
+
+[33m[tester::#YM1] [0m[94mRunning tests for Stage #YM1 (ym1)[0m
+[33m[tester::#YM1] [0m[94mCase: one token per byte[0m
+[33m[tester::#YM1] [0m[94m$ ./your_program.sh encode hello[0m
+[33m[your_program] [0m[0m104 101 108 108 111[0m
+[33m[tester::#YM1] [0m[92m✓ Got 5 expected tokens[0m
+[33m[tester::#YM1] [0m[94mCase: spaces and punctuation are bytes too[0m
+[33m[tester::#YM1] [0m[94m$ ./your_program.sh encode 'Zipper,  rocket cookie; '[0m
+[33m[your_program] [0m[0m90 105 112 112 101 114 44 32 32 114 111 99 107 101 116 32 99 111 111 107 105 101 59 32[0m
+[33m[tester::#YM1] [0m[92m✓ Got 24 expected tokens[0m
+[33m[tester::#YM1] [0m[94mCase: empty text gives an empty line[0m
+[33m[tester::#YM1] [0m[94m$ ./your_program.sh encode ''[0m
+[33m[your_program] [0m[0m[0m
+[33m[tester::#YM1] [0m[92m✓ Got 0 expected tokens[0m
+[33m[tester::#YM1] [0m[92mTest passed.[0m

@@ -1,0 +1,20 @@
+Debug = true
+
+[33m[tester::#IQ1] [0m[94mRunning tests for Stage #IQ1 (iq1)[0m
+[33m[tester::#IQ1] [0m[94mWrote /tmp/tokenizer-3817016336/orange.tiktoken with 265 tokens. Its tokens of more than one byte:[0m
+[33m[tester::#IQ1] [0m[94m  256 "pp"[0m
+[33m[tester::#IQ1] [0m[94m  257 "zi"[0m
+[33m[tester::#IQ1] [0m[94m  258 "er"[0m
+[33m[tester::#IQ1] [0m[94m  259 "pper"[0m
+[33m[tester::#IQ1] [0m[94m  260 "zipper"[0m
+[33m[tester::#IQ1] [0m[94m  261 "\xe6\x9d"[0m
+[33m[tester::#IQ1] [0m[94m  262 "東"[0m
+[33m[tester::#IQ1] [0m[94m  263 "東\xe4"[0m
+[33m[tester::#IQ1] [0m[94m  264 "\xba\xac"[0m
+[33m[tester::#IQ1] [0m[94mCase: tokens of more than one byte[0m
+[33m[tester::#IQ1] [0m[94m$ ./your_program.sh decode --ranks /tmp/tokenizer-3817016336/orange.tiktoken 257 259 93 260[0m
+[33m[your_program] [0m[0mzipper]zipper[0m
+[33m[tester::#IQ1] [0m[91mExpected "zipper zipper", got "zipper]zipper"[0m
+[33m[tester::#IQ1] [0m[91mFirst difference at byte #7: expected byte 0x20, got byte 0x5d[0m
+[33m[tester::#IQ1] [0m[91mHint: Your program used each id below 256 as a byte value. Look up every id in the ranks file, as cl100k_base doesn't rank a byte by its value either.[0m
+[33m[tester::#IQ1] [0m[91mTest failed[0m

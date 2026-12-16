@@ -1,0 +1,47 @@
+Debug = true
+
+[33m[tester::#XQ7] [0m[94mRunning tests for Stage #XQ7 (xq7)[0m
+[33m[tester::#XQ7] [0m[94mCase: é takes two bytes[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh encode 'héllo'[0m
+[33m[your_program] [0m[0m104 195 169 108 108 111[0m
+[33m[tester::#XQ7] [0m[92m✓ Got 6 expected tokens[0m
+[33m[tester::#XQ7] [0m[94mCase: characters of three and four bytes[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh encode 'zipper 中文 🚀'[0m
+[33m[your_program] [0m[0m122 105 112 112 101 114 32 228 184 173 230 150 135 32 240 159 154 128[0m
+[33m[tester::#XQ7] [0m[92m✓ Got 18 expected tokens[0m
+[33m[tester::#XQ7] [0m[94mCase: decode joins the bytes and reads them as UTF-8[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 104 195 169[0m
+[33m[your_program] [0m[0mhé[0m
+[33m[tester::#XQ7] [0m[92m✓ Got "hé"[0m
+[33m[tester::#XQ7] [0m[94mCase: decode text with multi-byte characters[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 206 179 206 181 206 185 206 172 32 99 111 98 97 108 116[0m
+[33m[your_program] [0m[0mγειά cobalt[0m
+[33m[tester::#XQ7] [0m[92m✓ Got "γειά cobalt"[0m
+[33m[tester::#XQ7] [0m[94mCase: half a character becomes U+FFFD[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 104 195[0m
+[33m[your_program] [0m[0mh�[0m
+[33m[tester::#XQ7] [0m[92m✓ Got "h�"[0m
+[33m[tester::#XQ7] [0m[94mCase: a cut-off character becomes one U+FFFD[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 98 111 116 116 108 101 230 157 32 114 105 118 101 114[0m
+[33m[your_program] [0m[0mbottle� river[0m
+[33m[tester::#XQ7] [0m[92m✓ Got "bottle� river"[0m
+[33m[tester::#XQ7] [0m[94mCase: two cut-off characters in a row become two U+FFFD[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 104 195 230 151 105[0m
+[33m[your_program] [0m[0mh��i[0m
+[33m[tester::#XQ7] [0m[92m✓ Got "h��i"[0m
+[33m[tester::#XQ7] [0m[92mTest passed.[0m
+
+[33m[tester::#YM1] [0m[94mRunning tests for Stage #YM1 (ym1)[0m
+[33m[tester::#YM1] [0m[94mCase: one token per byte[0m
+[33m[tester::#YM1] [0m[94m$ ./your_program.sh encode hello[0m
+[33m[your_program] [0m[0m104 101 108 108 111[0m
+[33m[tester::#YM1] [0m[92m✓ Got 5 expected tokens[0m
+[33m[tester::#YM1] [0m[94mCase: spaces and punctuation are bytes too[0m
+[33m[tester::#YM1] [0m[94m$ ./your_program.sh encode 'Walnut,  wizard cobalt, '[0m
+[33m[your_program] [0m[0m87 97 108 110 117 116 44 32 32 119 105 122 97 114 100 32 99 111 98 97 108 116 44 32[0m
+[33m[tester::#YM1] [0m[92m✓ Got 24 expected tokens[0m
+[33m[tester::#YM1] [0m[94mCase: empty text gives an empty line[0m
+[33m[tester::#YM1] [0m[94m$ ./your_program.sh encode ''[0m
+[33m[your_program] [0m[0m[0m
+[33m[tester::#YM1] [0m[92m✓ Got 0 expected tokens[0m
+[33m[tester::#YM1] [0m[92mTest passed.[0m
