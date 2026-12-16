@@ -1,9 +1,9 @@
 Debug = true
 
 [33m[tester::#FU9] [0m[94mRunning tests for Stage #FU9 (fu9)[0m
-[33m[tester::#FU9] [0m[94mWrote cl100k_base.tiktoken, GPT-4's ranks file, to /tmp/tokenizer-3111193316/cl100k_base.tiktoken[0m
+[33m[tester::#FU9] [0m[94mWrote cl100k_base.tiktoken, GPT-4's ranks file from https://openaipublic.blob.core.windows.net/encodings/cl100k_base.tiktoken, to /tmp/tokenizer-2796853298/cl100k_base.tiktoken[0m
 [33m[tester::#FU9] [0m[94mCase: a special token becomes its id[0m
-[33m[tester::#FU9] [0m[94m$ ./your_program.sh encode --encoding cl100k_base --ranks /tmp/tokenizer-3111193316/cl100k_base.tiktoken --allowed-special all 'hello <|endoftext|>'[0m
+[33m[tester::#FU9] [0m[94m$ ./your_program.sh encode --encoding cl100k_base --ranks /tmp/tokenizer-2796853298/cl100k_base.tiktoken --allowed-special all 'hello <|endoftext|>'[0m
 [33m[your_program] [0m[0m15339 83739 8862 728 428 91 29[0m
 [33m[tester::#FU9] [0m[91mExpected 3 tokens: 15339 220 100257[0m
 [33m[tester::#FU9] [0m[91mGot 7 tokens: 15339 83739 8862 728 428 91 29[0m

@@ -69,6 +69,21 @@ func testSplitTextIntoPieces(harness *test_case_harness.TestCaseHarness) error {
 		return b.vocabulary, struct{}{}
 	}, acceptSplitCase(sentence, noSplit, splitOnSpaces, splitCl100k))
 
+	// A number that ends in a character that's a number but not an ASCII digit, such as ².
+	digitWords := randomDistinctWords(2)
+	digitText := fmt.Sprintf("%s %s%s %s", digitWords[0], randomDigits(random.RandomInt(1, 3)), random.RandomElementFromArray(nonASCIINumbers), digitWords[1])
+	digitVocabulary := mistakeVocabulary(digitText, splitR50kASCIIDigits)
+
+	// Punctuation after a space: the space starts the punctuation's piece.
+	punctuationWords := randomDistinctWords(2)
+	punctuationText := fmt.Sprintf("%s %s %s", punctuationWords[0], random.RandomElementFromArray(punctuation), punctuationWords[1])
+	punctuationVocabulary := mistakeVocabulary(punctuationText, splitR50kNoSpaceBeforePunctuation)
+
+	// A contraction in capitals, which GPT-2's pattern doesn't take as a contraction.
+	capitalWords := randomDistinctWords(2)
+	capitalText := fmt.Sprintf("%s%s %s", strings.ToUpper(capitalWords[0]), strings.ToUpper(random.RandomElementFromArray(contractions)), capitalWords[1])
+	capitalVocabulary := mistakeVocabulary(capitalText, splitR50kIgnoreCase)
+
 	// What a pattern whose whitespace alternative takes the whole run of spaces gives.
 	wholeRun := []wrongAnswer{{
 		Tokens: slices.Concat(encodePiece([]byte(spaceWords[0]), spacesVocabulary), encodePiece([]byte(strings.Repeat(" ", spaces)), spacesVocabulary), encodePiece([]byte(spaceWords[1]), spacesVocabulary)),
@@ -84,6 +99,9 @@ func testSplitTextIntoPieces(harness *test_case_harness.TestCaseHarness) error {
 		{"no token crosses a word boundary", boundaryText, boundaryVocabulary, nil},
 		{"contractions, numbers and punctuation are pieces of their own", contractionText, contractionVocabulary, nil},
 		{"the last space of a run starts the next word's piece", spacesText, spacesVocabulary, wholeRun},
+		{"numbers include digits that aren't ASCII", digitText, digitVocabulary, nil},
+		{"a space joins the punctuation after it", punctuationText, punctuationVocabulary, nil},
+		{"contractions are lowercase only", capitalText, capitalVocabulary, nil},
 		{"text with every kind of piece", sentence, sentenceVocabulary, nil},
 	}
 	for _, c := range cases {
@@ -92,11 +110,31 @@ func testSplitTextIntoPieces(harness *test_case_harness.TestCaseHarness) error {
 			return err
 		}
 		logger.Infof("GPT-2's pattern splits the text into %s", formatPieces(splitR50k(c.text)))
-		if err := splitCase(c.name, c.text, path, c.vocabulary, c.wrong...).Run(program, logger); err != nil {
+		if err := runTestCase(program, logger, splitCase(c.name, c.text, path, c.vocabulary, c.wrong...)); err != nil {
 			return err
 		}
 	}
 	return nil
+}
+
+// Characters that are numbers, \p{N}, but not ASCII digits. Each was in Unicode 9 or earlier.
+var nonASCIINumbers = []string{"²", "³", "¹", "½", "¼", "¾", "٣", "٧"}
+
+// mistakeVocabulary makes a vocabulary for text where splitting it the wrong way gives other tokens than
+// GPT-2's pattern. It ranks tokens across the boundaries of both ways of splitting first, so only a program that
+// splits where GPT-2's pattern does gets its tokens.
+func mistakeVocabulary(text string, wrong Splitter) *Vocabulary {
+	v, _ := generate(func() (*Vocabulary, struct{}) {
+		b := newVocabularyBuilder()
+		pieces := splitR50k(text)
+		mergeAcrossBoundaries(b, wrong(text))
+		mergeAcrossBoundaries(b, pieces)
+		for _, piece := range pieces {
+			b.learn(piece, random.RandomInt(1, 3))
+		}
+		return b.vocabulary, struct{}{}
+	}, acceptSplitCase(text, wrong))
+	return v
 }
 
 // mergeAcrossBoundaries ranks a token for each pair of pieces, joining the last byte of one and the first byte
@@ -133,6 +171,9 @@ func splitCase(name, text, path string, v *Vocabulary, wrong ...wrongAnswer) Enc
 		WrongAnswers: append(wrong,
 			wrongAnswer{Tokens: encodeOrdinary(text, v, noSplit), Hint: "This is what merging the whole text as one piece gives. Split it into pieces with GPT-2's pattern first, and merge each piece on its own."},
 			wrongAnswer{Tokens: encodeOrdinary(text, v, splitOnSpaces), Hint: "This is what splitting the text only at spaces gives. Split it with GPT-2's pattern, which also splits off contractions, numbers, punctuation and runs of spaces."},
+			wrongAnswer{Tokens: encodeOrdinary(text, v, splitR50kASCIIDigits), Hint: "This is what a pattern that only takes ASCII digits as numbers gives. \\p{N} matches every character that's a number, such as ² and ½."},
+			wrongAnswer{Tokens: encodeOrdinary(text, v, splitR50kNoSpaceBeforePunctuation), Hint: "This is what a pattern without the space before punctuation gives. GPT-2's pattern has ` ?[^\\s\\p{L}\\p{N}]++`, so a space joins the punctuation after it."},
+			wrongAnswer{Tokens: encodeOrdinary(text, v, splitR50kIgnoreCase), Hint: "This is what matching contractions in any case gives. GPT-2's pattern only matches them in lowercase, so 'S is two pieces, ' and S."},
 			wrongAnswer{Tokens: encodeOrdinary(text, v, splitCl100k), Hint: "This is what cl100k_base's pattern gives. Without --encoding, split with GPT-2's pattern."},
 		),
 	}

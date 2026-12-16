@@ -18,10 +18,12 @@ type tokenizerProgram struct {
 	harness   *test_case_harness.TestCaseHarness
 	workDir   string
 	fileNames map[string]bool
+	// ranksFileLines holds the lines of each ranks file this test wrote, by path, so a failure can show them.
+	ranksFileLines map[string][]string
 }
 
 func newTokenizerProgram(harness *test_case_harness.TestCaseHarness) *tokenizerProgram {
-	return &tokenizerProgram{harness: harness, fileNames: map[string]bool{}}
+	return &tokenizerProgram{harness: harness, fileNames: map[string]bool{}, ranksFileLines: map[string][]string{}}
 }
 
 // run logs the command as a shell would take it, then runs it. Only a program that can't be started or doesn't
@@ -55,19 +57,22 @@ func (p *tokenizerProgram) writeFile(name string, contents []byte) (string, erro
 	return filePath, nil
 }
 
-// writeRanksFile writes a vocabulary as a ranks file with a random name, a new one for each file, and logs
-// what's in it.
+// writeRanksFile writes a vocabulary as a ranks file with a random name, a new one for each file, and logs its
+// tokens of more than one byte. Its lines are in a random order, as nothing in the format says they're sorted,
+// so a program that takes a line's position as its rank fails.
 func (p *tokenizerProgram) writeRanksFile(v *Vocabulary) (string, error) {
 	name := random.RandomWord() + ".tiktoken"
 	for p.fileNames[name] {
 		name = random.RandomWord() + "-" + randomDigits(2) + ".tiktoken"
 	}
 	p.fileNames[name] = true
-	filePath, err := p.writeFile(name, v.TiktokenFile())
+	lines := random.ShuffleArray(v.TiktokenLines())
+	filePath, err := p.writeFile(name, []byte(strings.Join(lines, "\n")+"\n"))
 	if err != nil {
 		return "", err
 	}
-	p.harness.Logger.Infof("Wrote %s with %d tokens. Its tokens of more than one byte:", filePath, v.Size())
+	p.ranksFileLines[filePath] = lines
+	p.harness.Logger.Infof("Wrote %s with %d tokens, in a random order. Its tokens of more than one byte:", filePath, v.Size())
 	for _, rank := range v.Ranks() {
 		if token, _ := v.Token(rank); len(token) > 1 {
 			p.harness.Logger.Infof("  %d %q", rank, token)
@@ -76,13 +81,26 @@ func (p *tokenizerProgram) writeRanksFile(v *Vocabulary) (string, error) {
 	return filePath, nil
 }
 
+// logRanksFile logs every line of a ranks file this test wrote, in order, so a learner can rebuild the file
+// exactly after the test removes it.
+func (p *tokenizerProgram) logRanksFile(filePath string) {
+	lines, ok := p.ranksFileLines[filePath]
+	if !ok {
+		return
+	}
+	p.harness.Logger.Infof("To rebuild %s, save these %d lines to it, in this order:", path.Base(filePath), len(lines))
+	for _, line := range lines {
+		p.harness.Logger.Plainf("%s", line)
+	}
+}
+
 // writeCl100kBaseFile writes the real cl100k_base.tiktoken.
 func (p *tokenizerProgram) writeCl100kBaseFile() (string, error) {
 	filePath, err := p.writeFile("cl100k_base.tiktoken", cl100kBaseFile())
 	if err != nil {
 		return "", err
 	}
-	p.harness.Logger.Infof("Wrote cl100k_base.tiktoken, GPT-4's ranks file, to %s", filePath)
+	p.harness.Logger.Infof("Wrote cl100k_base.tiktoken, GPT-4's ranks file from https://openaipublic.blob.core.windows.net/encodings/cl100k_base.tiktoken, to %s", filePath)
 	return filePath, nil
 }
 

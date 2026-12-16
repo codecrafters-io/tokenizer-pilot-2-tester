@@ -28,10 +28,30 @@ SPECIAL_TOKENS = {"<|endoftext|>": 100257, "<|fim_prefix|>": 100258, "<|fim_midd
 FRAGMENTS = [
     "hello", "World", "DON", "don", "it", "I", "café", "naïve", "日本", "語", "안녕하세요", "привет", "Ωμέγα", "שלום",
     "'s", "'t", "'re", "'ve", "'m", "'ll", "'d", "'S", "'T", "'RE", "'Ll", "'x", "'",
-    "1", "42", "123", "2024", "1234567", "٣٤", "²", "Ⅻ",
+    "1", "42", "123", "2024", "1234567", "٣٤", "²", "Ⅻ", "½", "0²", " ³", "O'MALLEY", "IT'S", " !", " ...",
     " ", " ", " ", "  ", "   ", "\t", "\n", "\n\n", "\r\n", " \n", "\n ",
     "!", "?", ".", ",", "!!!?", "(", ")", "...", "-", "€", "😉", "👋", "🚀", "#", "$", "\"", "@",
 ]
+
+
+# The patterns with one mistake each, which the stages make sure give other tokens than the real ones.
+R50K_PATTERN = openai_public.r50k_pat_str
+
+
+def ascii_digits(pattern):
+    pattern = pattern.replace(r"[^\s\p{L}\p{N}]", r"[^\s\p{L}0-9]").replace(r"[^\r\n\p{L}\p{N}]", r"[^\r\n\p{L}0-9]")
+    return pattern.replace(r"\p{N}", "[0-9]")
+
+
+VARIANTS = {
+    "r50k_ascii_digits": ascii_digits(R50K_PATTERN),
+    "r50k_no_space_before_punctuation": R50K_PATTERN.replace(r" ?[^\s\p{L}\p{N}]++", r"[^\s\p{L}\p{N}]++"),
+    "r50k_ignore_case": R50K_PATTERN.replace("'(?:", "'(?i:"),
+    "cl100k_ascii_digits": ascii_digits(CL100K_PATTERN),
+    "cl100k_match_case": CL100K_PATTERN.replace("'(?i:", "'(?:"),
+}
+for name, variant in VARIANTS.items():
+    assert variant != (CL100K_PATTERN if name.startswith("cl100k") else R50K_PATTERN), name
 
 
 def random_text(rng):
@@ -65,7 +85,8 @@ def main():
     texts = [random_text(rng) for _ in range(3000)]
     texts += ["hello world", "today\n \n", "hello world!!!? (안녕하세요!) lol123 😉", "  hello\n\n\n  ", "a \n "]
     splits = [
-        {"text": t, "r50k": regex.findall(openai_public.r50k_pat_str, t), "cl100k": regex.findall(CL100K_PATTERN, t)}
+        {"text": t, "r50k": regex.findall(R50K_PATTERN, t), "cl100k": regex.findall(CL100K_PATTERN, t),
+         "variants": {name: regex.findall(variant, t) for name, variant in VARIANTS.items()}}
         for t in texts
     ]
     cl100k_answers = [{"text": t, "tokens": cl100k.encode(t)} for t in texts[:1500]]

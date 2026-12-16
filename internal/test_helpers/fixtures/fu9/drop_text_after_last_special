@@ -1,0 +1,16 @@
+Debug = true
+
+[33m[tester::#FU9] [0m[94mRunning tests for Stage #FU9 (fu9)[0m
+[33m[tester::#FU9] [0m[94mWrote cl100k_base.tiktoken, GPT-4's ranks file from https://openaipublic.blob.core.windows.net/encodings/cl100k_base.tiktoken, to /tmp/tokenizer-1484636218/cl100k_base.tiktoken[0m
+[33m[tester::#FU9] [0m[94mCase: a special token becomes its id[0m
+[33m[tester::#FU9] [0m[94m$ ./your_program.sh encode --encoding cl100k_base --ranks /tmp/tokenizer-1484636218/cl100k_base.tiktoken --allowed-special all 'hello <|endoftext|>'[0m
+[33m[your_program] [0m[0m15339 220 100257[0m
+[33m[tester::#FU9] [0m[92m✓ Got 3 expected tokens[0m
+[33m[tester::#FU9] [0m[94mCase: text after the last special token[0m
+[33m[tester::#FU9] [0m[94m$ ./your_program.sh encode --encoding cl100k_base --ranks /tmp/tokenizer-1484636218/cl100k_base.tiktoken --allowed-special all '<|endoftext|> '[0m
+[33m[your_program] [0m[0m100257[0m
+[33m[tester::#FU9] [0m[91mExpected 2 tokens: 100257 220[0m
+[33m[tester::#FU9] [0m[91mGot 1 token: 100257[0m
+[33m[tester::#FU9] [0m[91mFirst difference at token #2: expected 220 (" "), got nothing[0m
+[33m[tester::#FU9] [0m[91mHint: Your program left out the text after the last special token. Encode the text between special tokens, and the text after the last one too.[0m
+[33m[tester::#FU9] [0m[91mTest failed[0m

@@ -71,7 +71,7 @@ func (c EncodeTestCase) Run(program *tokenizerProgram, logger *logger.Logger) er
 	if !slices.Equal(actual, c.Expected) {
 		message := tokenMismatch(c.Expected, actual, c.Vocabulary, c.SpecialTokens)
 		for _, wrong := range c.WrongAnswers {
-			if slices.Equal(actual, wrong.Tokens) {
+			if wrong.Tokens != nil && slices.Equal(actual, wrong.Tokens) {
 				message += "\nHint: " + wrong.Hint
 				break
 			}
@@ -150,11 +150,26 @@ func (c RefusalTestCase) Run(program *tokenizerProgram, logger *logger.Logger) e
 
 type testCase interface {
 	Run(program *tokenizerProgram, logger *logger.Logger) error
+	options() tokenizerOptions
+}
+
+func (c EncodeTestCase) options() tokenizerOptions  { return c.Options }
+func (c DecodeTestCase) options() tokenizerOptions  { return c.Options }
+func (c RefusalTestCase) options() tokenizerOptions { return c.Options }
+
+// runTestCase runs one case. When it fails with a ranks file the test wrote, it logs the whole file, since the
+// file is removed when the test ends and its single bytes have random ranks.
+func runTestCase(program *tokenizerProgram, logger *logger.Logger, c testCase) error {
+	err := c.Run(program, logger)
+	if err != nil && c.options().RanksPath != "" {
+		program.logRanksFile(c.options().RanksPath)
+	}
+	return err
 }
 
 func runTestCases(program *tokenizerProgram, logger *logger.Logger, cases []testCase) error {
 	for _, c := range cases {
-		if err := c.Run(program, logger); err != nil {
+		if err := runTestCase(program, logger, c); err != nil {
 			return err
 		}
 	}

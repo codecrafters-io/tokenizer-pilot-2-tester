@@ -21,7 +21,8 @@ func assertExitedSuccessfully(result executable.ExecutableResult) error {
 	return nil
 }
 
-// parseTokens reads a line of token ids separated by single spaces.
+// parseTokens reads a line of token ids separated by single spaces. Each id is a plain number: digits only, with
+// no sign and no leading zeros.
 func parseTokens(line string) ([]int, error) {
 	if line == "" {
 		return []int{}, nil
@@ -32,13 +33,32 @@ func parseTokens(line string) ([]int, error) {
 	fields := strings.Split(line, " ")
 	tokens := make([]int, len(fields))
 	for i, field := range fields {
+		if field == "" {
+			return nil, fmt.Errorf("Expected token ids separated by single spaces, got %q", line)
+		}
 		token, err := strconv.Atoi(field)
 		if err != nil || token < 0 || strconv.Itoa(token) != field {
-			return nil, fmt.Errorf("Expected token ids separated by single spaces, got %q", line)
+			return nil, fmt.Errorf("Expected each token id to be a plain number, written in digits with no sign or leading zeros, but token #%d is %q%s. Got %q",
+				i+1, field, notPlainReason(field), line)
 		}
 		tokens[i] = token
 	}
 	return tokens, nil
+}
+
+// notPlainReason says what's wrong with an id that isn't a plain number, when it's a number written another way.
+func notPlainReason(field string) string {
+	digits := strings.TrimLeft(field, "+-")
+	if digits == "" || strings.Trim(digits, "0123456789") != "" {
+		return ""
+	}
+	switch {
+	case field[0] == '-' || field[0] == '+':
+		return ", which has a sign"
+	case len(field) > 1 && field[0] == '0':
+		return ", which has a leading zero"
+	}
+	return ""
 }
 
 // firstDifference is the index where two lists first differ, or -1 when they're equal. When one list is the

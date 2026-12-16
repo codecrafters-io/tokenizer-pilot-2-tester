@@ -3,6 +3,7 @@ package internal
 import (
 	"slices"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/codecrafters-io/tester-utils/random"
 	"github.com/codecrafters-io/tester-utils/test_case_harness"
@@ -53,6 +54,26 @@ func testMergeBytePairs(harness *test_case_harness.TestCaseHarness) error {
 		return !hasTriple
 	})
 
+	// A word with characters of more than one byte, where the right tokens cut one of them in two: a pair that
+	// joins a character's first byte to the byte before it outranks the character's own merges.
+	splitWord := random.RandomElementFromArray(lowercaseMultiByteWords)
+	splitVocabulary, _ := generate(func() (*Vocabulary, struct{}) {
+		b := newVocabularyBuilder()
+		piece := []byte(splitWord)
+		starts := characterStarts(splitWord)
+		at := random.RandomElementFromArray(starts)
+		b.merge(string(piece[at-1:at]), string(piece[at:at+1]))
+		for _, r := range splitWord {
+			b.learn(string(r), 1)
+		}
+		b.learn(splitWord, random.RandomInt(2, 4))
+		return b.vocabulary, struct{}{}
+	}, func(v *Vocabulary, _ struct{}) bool {
+		_, whole := v.Rank([]byte(splitWord))
+		expected := encodePiece([]byte(splitWord), v)
+		return !whole && cutsACharacter(expected, v) && !slices.Equal(expected, mergeFromCharacters(splitWord, v))
+	})
+
 	cases := []struct {
 		vocabulary *Vocabulary
 		makeCase   func(path string) EncodeTestCase
@@ -66,17 +87,48 @@ func testMergeBytePairs(harness *test_case_harness.TestCaseHarness) error {
 		{tieVocabulary, func(path string) EncodeTestCase {
 			return encodeWordCase("on a tie, the leftmost pair merges", tieWord, path, tieVocabulary)
 		}},
+		{splitVocabulary, func(path string) EncodeTestCase {
+			return encodeWordCase("merging starts from bytes, not characters", splitWord, path, splitVocabulary)
+		}},
 	}
 	for _, c := range cases {
 		path, err := program.writeRanksFile(c.vocabulary)
 		if err != nil {
 			return err
 		}
-		if err := c.makeCase(path).Run(program, logger); err != nil {
+		if err := runTestCase(program, logger, c.makeCase(path)); err != nil {
 			return err
 		}
 	}
 	return nil
+}
+
+// Lowercase words with a character of more than one byte that isn't their first byte.
+var lowercaseMultiByteWords = []string{"café", "naïve", "jalapeño", "señor", "crème", "привет", "мир", "γειά", "日本", "東京"}
+
+// characterStarts lists where each character of more than one byte starts in a word, except at its first byte.
+func characterStarts(word string) []int {
+	starts := []int{}
+	for i, r := range word {
+		if i > 0 && utf8.RuneLen(r) > 1 {
+			starts = append(starts, i)
+		}
+	}
+	return starts
+}
+
+// cutsACharacter is whether a token boundary falls inside a character.
+func cutsACharacter(tokens []int, v *Vocabulary) bool {
+	offset := 0
+	whole := decodeTokens(tokens, v, nil)
+	for _, token := range tokens[:len(tokens)-1] {
+		part, _ := v.Token(token)
+		offset += len(part)
+		if !utf8.RuneStart(whole[offset]) {
+			return true
+		}
+	}
+	return false
 }
 
 // encodeWordCase encodes one word with a ranks file, and names the merging mistakes whose answers differ.
@@ -90,6 +142,7 @@ func encodeWordCase(name, word, path string, v *Vocabulary) EncodeTestCase {
 		Vocabulary: v,
 		WrongAnswers: []wrongAnswer{
 			{Tokens: encodeBytesOneByOne(piece, v), Hint: "Your program didn't merge any pairs. Merge adjacent pairs whose joined bytes are in the ranks file until none are."},
+			{Tokens: mergeFromCharacters(word, v), Hint: "This is what merging from whole characters gives. Start from single bytes, as a token can hold part of a character."},
 			{Tokens: mergeRightmostOnTie(piece, v), Hint: "When two pairs join into the same lowest-rank token, merge the leftmost one first."},
 			{Tokens: mergeLeftToRight(piece, v), Hint: "This is what merging the leftmost pair that's in the file gives. Merge the pair whose joined bytes have the lowest rank first, wherever it is."},
 			{Tokens: longestMatch(piece, v), Hint: "This is what taking the longest token at each step gives. Merge pairs in rank order instead."},

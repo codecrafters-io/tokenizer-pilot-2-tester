@@ -1,7 +1,7 @@
 Debug = true
 
 [33m[tester::#IQ1] [0m[94mRunning tests for Stage #IQ1 (iq1)[0m
-[33m[tester::#IQ1] [0m[94mWrote /tmp/tokenizer-1656268326/orange.tiktoken with 265 tokens. Its tokens of more than one byte:[0m
+[33m[tester::#IQ1] [0m[94mWrote /tmp/tokenizer-789893507/orange.tiktoken with 265 tokens, in a random order. Its tokens of more than one byte:[0m
 [33m[tester::#IQ1] [0m[94m  256 "pp"[0m
 [33m[tester::#IQ1] [0m[94m  257 "zi"[0m
 [33m[tester::#IQ1] [0m[94m  258 "er"[0m
@@ -12,17 +12,21 @@ Debug = true
 [33m[tester::#IQ1] [0m[94m  263 "東\xe4"[0m
 [33m[tester::#IQ1] [0m[94m  264 "\xba\xac"[0m
 [33m[tester::#IQ1] [0m[94mCase: tokens of more than one byte[0m
-[33m[tester::#IQ1] [0m[94m$ ./your_program.sh decode --ranks /tmp/tokenizer-1656268326/orange.tiktoken 257 259 93 260[0m
+[33m[tester::#IQ1] [0m[94m$ ./your_program.sh decode --ranks /tmp/tokenizer-789893507/orange.tiktoken 257 259 93 260[0m
 [33m[your_program] [0m[0mzipper zipper[0m
 [33m[tester::#IQ1] [0m[92m✓ Got "zipper zipper"[0m
 [33m[tester::#IQ1] [0m[94mCase: single bytes have the file's ranks, not their byte values[0m
-[33m[tester::#IQ1] [0m[94m$ ./your_program.sh decode --ranks /tmp/tokenizer-1656268326/orange.tiktoken 158 16 5 142 59 138 62[0m
+[33m[tester::#IQ1] [0m[94m$ ./your_program.sh decode --ranks /tmp/tokenizer-789893507/orange.tiktoken 158 16 5 142 59 138 62[0m
 [33m[your_program] [0m[0mRocket;[0m
 [33m[tester::#IQ1] [0m[92m✓ Got "Rocket;"[0m
 [33m[tester::#IQ1] [0m[94mCase: a token that ends partway through a character[0m
-[33m[tester::#IQ1] [0m[94m$ ./your_program.sh decode --ranks /tmp/tokenizer-1656268326/orange.tiktoken 263 264[0m
+[33m[tester::#IQ1] [0m[94m$ ./your_program.sh decode --ranks /tmp/tokenizer-789893507/orange.tiktoken 263 264[0m
 [33m[your_program] [0m[0m東京[0m
 [33m[tester::#IQ1] [0m[92m✓ Got "東京"[0m
+[33m[tester::#IQ1] [0m[94mCase: invalid UTF-8 from a ranks file becomes U+FFFD[0m
+[33m[tester::#IQ1] [0m[94m$ ./your_program.sh decode --ranks /tmp/tokenizer-789893507/orange.tiktoken 263 93 260[0m
+[33m[your_program] [0m[0m東� zipper[0m
+[33m[tester::#IQ1] [0m[92m✓ Got "東� zipper"[0m
 [33m[tester::#IQ1] [0m[92mTest passed.[0m
 
 [33m[tester::#XQ7] [0m[94mRunning tests for Stage #XQ7 (xq7)[0m
@@ -31,25 +35,37 @@ Debug = true
 [33m[your_program] [0m[0m104 195 169 108 108 111[0m
 [33m[tester::#XQ7] [0m[92m✓ Got 6 expected tokens[0m
 [33m[tester::#XQ7] [0m[94mCase: characters of three and four bytes[0m
-[33m[tester::#XQ7] [0m[94m$ ./your_program.sh encode 'pillow 中文 🎉'[0m
-[33m[your_program] [0m[0m112 105 108 108 111 119 32 228 184 173 230 150 135 32 240 159 142 137[0m
-[33m[tester::#XQ7] [0m[92m✓ Got 18 expected tokens[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh encode 'lemon 世界 🚀'[0m
+[33m[your_program] [0m[0m108 101 109 111 110 32 228 184 150 231 149 140 32 240 159 154 128[0m
+[33m[tester::#XQ7] [0m[92m✓ Got 17 expected tokens[0m
 [33m[tester::#XQ7] [0m[94mCase: decode joins the bytes and reads them as UTF-8[0m
 [33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 104 195 169[0m
 [33m[your_program] [0m[0mhé[0m
 [33m[tester::#XQ7] [0m[92m✓ Got "hé"[0m
 [33m[tester::#XQ7] [0m[94mCase: decode text with multi-byte characters[0m
-[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 236 149 136 235 133 149 32 98 97 115 107 101 116[0m
-[33m[your_program] [0m[0m안녕 basket[0m
-[33m[tester::#XQ7] [0m[92m✓ Got "안녕 basket"[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 115 101 195 177 111 114 32 115 105 108 118 101 114[0m
+[33m[your_program] [0m[0mseñor silver[0m
+[33m[tester::#XQ7] [0m[92m✓ Got "señor silver"[0m
+[33m[tester::#XQ7] [0m[94mCase: decode a character of four bytes[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 99 111 102 102 101 101 32 240 159 152 137[0m
+[33m[your_program] [0m[0mcoffee 😉[0m
+[33m[tester::#XQ7] [0m[92m✓ Got "coffee 😉"[0m
+[33m[tester::#XQ7] [0m[94mCase: spaces at the start and end are kept[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 32 98 117 98 98 108 101 32[0m
+[33m[your_program] [0m[0m bubble [0m
+[33m[tester::#XQ7] [0m[92m✓ Got " bubble "[0m
 [33m[tester::#XQ7] [0m[94mCase: half a character becomes U+FFFD[0m
 [33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 104 195[0m
 [33m[your_program] [0m[0mh�[0m
 [33m[tester::#XQ7] [0m[92m✓ Got "h�"[0m
+[33m[tester::#XQ7] [0m[94mCase: byte 255 becomes U+FFFD[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 104 97 114 98 111 114 255 109 101 97 100 111 119[0m
+[33m[your_program] [0m[0mharbor�meadow[0m
+[33m[tester::#XQ7] [0m[92m✓ Got "harbor�meadow"[0m
 [33m[tester::#XQ7] [0m[94mCase: a cut-off character becomes one U+FFFD[0m
-[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 98 117 98 98 108 101 230 157 32 109 101 97 100 111 119[0m
-[33m[your_program] [0m[0mbubble� meadow[0m
-[33m[tester::#XQ7] [0m[92m✓ Got "bubble� meadow"[0m
+[33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 114 97 98 98 105 116 230 157 32 98 97 110 97 110 97[0m
+[33m[your_program] [0m[0mrabbit� banana[0m
+[33m[tester::#XQ7] [0m[92m✓ Got "rabbit� banana"[0m
 [33m[tester::#XQ7] [0m[94mCase: two cut-off characters in a row become two U+FFFD[0m
 [33m[tester::#XQ7] [0m[94m$ ./your_program.sh decode 104 195 230 151 105[0m
 [33m[your_program] [0m[0mh��i[0m
@@ -62,9 +78,13 @@ Debug = true
 [33m[your_program] [0m[0m104 101 108 108 111[0m
 [33m[tester::#YM1] [0m[92m✓ Got 5 expected tokens[0m
 [33m[tester::#YM1] [0m[94mCase: spaces and punctuation are bytes too[0m
-[33m[tester::#YM1] [0m[94m$ ./your_program.sh encode 'Meadow,  basket forest... '[0m
-[33m[your_program] [0m[0m77 101 97 100 111 119 44 32 32 98 97 115 107 101 116 32 102 111 114 101 115 116 46 46 46 32[0m
-[33m[tester::#YM1] [0m[92m✓ Got 26 expected tokens[0m
+[33m[tester::#YM1] [0m[94m$ ./your_program.sh encode 'Letter,  wizard silver& '[0m
+[33m[your_program] [0m[0m76 101 116 116 101 114 44 32 32 119 105 122 97 114 100 32 115 105 108 118 101 114 38 32[0m
+[33m[tester::#YM1] [0m[92m✓ Got 24 expected tokens[0m
+[33m[tester::#YM1] [0m[94mCase: a tab is a byte too[0m
+[33m[tester::#YM1] [0m[94m$ ./your_program.sh encode $'hollow\tcobalt \twindow'[0m
+[33m[your_program] [0m[0m104 111 108 108 111 119 9 99 111 98 97 108 116 32 9 119 105 110 100 111 119[0m
+[33m[tester::#YM1] [0m[92m✓ Got 21 expected tokens[0m
 [33m[tester::#YM1] [0m[94mCase: empty text gives an empty line[0m
 [33m[tester::#YM1] [0m[94m$ ./your_program.sh encode ''[0m
 [33m[your_program] [0m[0m[0m

@@ -2,6 +2,7 @@ package internal
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/codecrafters-io/tester-utils/random"
 	"github.com/codecrafters-io/tester-utils/test_case_harness"
@@ -25,17 +26,27 @@ func testHandleSpecialTokens(harness *test_case_harness.TestCaseHarness) error {
 	mixed := fmt.Sprintf("%s %s%s\n%s <|endoftext|>%s%s %s%s", capitalized(words[0]), words[1], others[0], words[2],
 		others[1], others[2], words[3], others[3])
 	refused := fmt.Sprintf("%s %s %s", words[4], random.RandomElementFromArray(others), words[0])
+	// A special token with no space between it and the word before it.
+	glued := words[2] + "<|endoftext|>"
 	decoded := fmt.Sprintf("%s<|endoftext|>%s %s%s%s\n%s%s", capitalized(words[1]), others[0], words[2], others[1],
 		others[2], words[3], others[3])
 	decodedTokens := encodeAllowingSpecial(decoded, v, splitCl100k, cl100kSpecialTokens)
 
 	return runTestCases(program, harness.Logger, []testCase{
 		specialCase("a special token becomes its id", "hello <|endoftext|>", allowed, v),
+		specialCase("text after the last special token", "<|endoftext|> ", allowed, v),
+		specialCase("a special token twice in a row", "<|endoftext|><|endoftext|>", allowed, v),
 		specialCase("every special token, next to other text", mixed, allowed, v),
 		RefusalTestCase{
 			Name:         "a special token isn't allowed by default",
 			Options:      options,
 			Text:         "hello <|endoftext|>",
+			SpecialToken: "<|endoftext|>",
+		},
+		RefusalTestCase{
+			Name:         "a special token inside a word isn't allowed either",
+			Options:      options,
+			Text:         glued,
 			SpecialToken: "<|endoftext|>",
 		},
 		RefusalTestCase{
@@ -73,11 +84,47 @@ func specialCase(name, text string, options tokenizerOptions, v *Vocabulary) Enc
 				Hint:   "Your program encoded the special tokens as ordinary text. With --allowed-special all, each special token becomes its own id.",
 			},
 			{
+				Tokens: encodeWithoutTail(text, v),
+				Hint:   "Your program left out the text after the last special token. Encode the text between special tokens, and the text after the last one too.",
+			},
+			{
+				Tokens: encodeAllowingSpecial(collapseRepeatedSpecialTokens(text), v, splitCl100k, cl100kSpecialTokens),
+				Hint:   "Your program gave a special token that's repeated only one id. Each time a special token appears, it becomes its id.",
+			},
+			{
 				Tokens: encodeAllowingSpecial(text, v, splitCl100k, withSpecialToken("<|endofprompt|>", 100261)),
 				Hint:   "Your program gave <|endofprompt|> the id 100261, the one after <|fim_suffix|>. In cl100k_base, <|endofprompt|> is 100276.",
 			},
 		},
 	}
+}
+
+// encodeWithoutTail is what a program that leaves out the text after the last special token gives, or nil when
+// the text doesn't end with ordinary text.
+func encodeWithoutTail(text string, v *Vocabulary) []int {
+	end := 0
+	for at := 0; ; {
+		i, special := findSpecialToken(text[at:], cl100kSpecialTokens)
+		if i == -1 {
+			break
+		}
+		at += i + len(special)
+		end = at
+	}
+	if end == 0 || end == len(text) {
+		return nil
+	}
+	return encodeAllowingSpecial(text[:end], v, splitCl100k, cl100kSpecialTokens)
+}
+
+// collapseRepeatedSpecialTokens is text with each run of the same special token cut down to one.
+func collapseRepeatedSpecialTokens(text string) string {
+	for special := range cl100kSpecialTokens {
+		for strings.Contains(text, special+special) {
+			text = strings.ReplaceAll(text, special+special, special)
+		}
+	}
+	return text
 }
 
 func findSpecialTokenIn(text string) string {

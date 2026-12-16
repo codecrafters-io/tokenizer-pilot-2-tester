@@ -42,6 +42,38 @@ func longestMatch(piece []byte, v *Vocabulary) []int {
 	return tokens
 }
 
+// mergeFromCharacters merges by lowest rank like bytePairMerge, but starts from whole characters instead of
+// single bytes. It's nil when it ends with a part that isn't a token, where such a program would fail.
+func mergeFromCharacters(text string, v *Vocabulary) []int {
+	parts := [][]byte{}
+	for _, r := range text {
+		parts = append(parts, []byte(string(r)))
+	}
+	for len(parts) > 1 {
+		best, bestRank := -1, 0
+		for i := 0; i+1 < len(parts); i++ {
+			rank, ok := v.Rank(joined(parts[i], parts[i+1]))
+			if ok && (best == -1 || rank < bestRank) {
+				best, bestRank = i, rank
+			}
+		}
+		if best == -1 {
+			break
+		}
+		parts[best] = joined(parts[best], parts[best+1])
+		parts = append(parts[:best+1], parts[best+2:]...)
+	}
+	tokens := make([]int, len(parts))
+	for i, part := range parts {
+		rank, ok := v.Rank(part)
+		if !ok {
+			return nil
+		}
+		tokens[i] = rank
+	}
+	return tokens
+}
+
 // mergeRightmostOnTie merges by lowest rank like bytePairMerge, but picks the rightmost pair on a tie.
 func mergeRightmostOnTie(piece []byte, v *Vocabulary) []int {
 	parts := splitBytes(piece)

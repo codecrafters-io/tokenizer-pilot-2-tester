@@ -71,12 +71,21 @@ func (v *Vocabulary) Ranks() []int {
 	return ranks
 }
 
-// TiktokenFile is the vocabulary in tiktoken's .tiktoken format: one line per token, its bytes in base64, a
-// space and its rank, in rank order.
+// TiktokenLines is the vocabulary as the lines of a .tiktoken file: each token's bytes in base64, a space and
+// its rank, in rank order.
+func (v *Vocabulary) TiktokenLines() []string {
+	lines := make([]string, 0, len(v.tokens))
+	for _, rank := range v.Ranks() {
+		lines = append(lines, fmt.Sprintf("%s %d", base64.StdEncoding.EncodeToString(v.tokens[rank]), rank))
+	}
+	return lines
+}
+
+// TiktokenFile is the vocabulary in tiktoken's .tiktoken format, in rank order as tiktoken's own files are.
 func (v *Vocabulary) TiktokenFile() []byte {
 	var out bytes.Buffer
-	for _, rank := range v.Ranks() {
-		fmt.Fprintf(&out, "%s %d\n", base64.StdEncoding.EncodeToString(v.tokens[rank]), rank)
+	for _, line := range v.TiktokenLines() {
+		out.WriteString(line + "\n")
 	}
 	return out.Bytes()
 }

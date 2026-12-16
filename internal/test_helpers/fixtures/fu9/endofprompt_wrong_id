@@ -1,13 +1,21 @@
 Debug = true
 
 [33m[tester::#FU9] [0m[94mRunning tests for Stage #FU9 (fu9)[0m
-[33m[tester::#FU9] [0m[94mWrote cl100k_base.tiktoken, GPT-4's ranks file, to /tmp/tokenizer-100433200/cl100k_base.tiktoken[0m
+[33m[tester::#FU9] [0m[94mWrote cl100k_base.tiktoken, GPT-4's ranks file from https://openaipublic.blob.core.windows.net/encodings/cl100k_base.tiktoken, to /tmp/tokenizer-321967212/cl100k_base.tiktoken[0m
 [33m[tester::#FU9] [0m[94mCase: a special token becomes its id[0m
-[33m[tester::#FU9] [0m[94m$ ./your_program.sh encode --encoding cl100k_base --ranks /tmp/tokenizer-100433200/cl100k_base.tiktoken --allowed-special all 'hello <|endoftext|>'[0m
+[33m[tester::#FU9] [0m[94m$ ./your_program.sh encode --encoding cl100k_base --ranks /tmp/tokenizer-321967212/cl100k_base.tiktoken --allowed-special all 'hello <|endoftext|>'[0m
 [33m[your_program] [0m[0m15339 220 100257[0m
 [33m[tester::#FU9] [0m[92m✓ Got 3 expected tokens[0m
+[33m[tester::#FU9] [0m[94mCase: text after the last special token[0m
+[33m[tester::#FU9] [0m[94m$ ./your_program.sh encode --encoding cl100k_base --ranks /tmp/tokenizer-321967212/cl100k_base.tiktoken --allowed-special all '<|endoftext|> '[0m
+[33m[your_program] [0m[0m100257 220[0m
+[33m[tester::#FU9] [0m[92m✓ Got 2 expected tokens[0m
+[33m[tester::#FU9] [0m[94mCase: a special token twice in a row[0m
+[33m[tester::#FU9] [0m[94m$ ./your_program.sh encode --encoding cl100k_base --ranks /tmp/tokenizer-321967212/cl100k_base.tiktoken --allowed-special all '<|endoftext|><|endoftext|>'[0m
+[33m[your_program] [0m[0m100257 100257[0m
+[33m[tester::#FU9] [0m[92m✓ Got 2 expected tokens[0m
 [33m[tester::#FU9] [0m[94mCase: every special token, next to other text[0m
-[33m[tester::#FU9] [0m[94m$ ./your_program.sh encode --encoding cl100k_base --ranks /tmp/tokenizer-100433200/cl100k_base.tiktoken --allowed-special all $'Wizard tunnel<|fim_prefix|>\nlemon <|endoftext|><|fim_suffix|><|endofprompt|> jungle<|fim_middle|>'[0m
+[33m[tester::#FU9] [0m[94m$ ./your_program.sh encode --encoding cl100k_base --ranks /tmp/tokenizer-321967212/cl100k_base.tiktoken --allowed-special all $'Wizard tunnel<|fim_prefix|>\nlemon <|endoftext|><|fim_suffix|><|endofprompt|> jungle<|fim_middle|>'[0m
 [33m[your_program] [0m[0m64194 26711 100258 198 273 1677 220 100257 100260 100261 45520 100259[0m
 [33m[tester::#FU9] [0m[91mExpected 12 tokens: 64194 26711 100258 198 273 1677 220 100257 100260 100276 45520 100259[0m
 [33m[tester::#FU9] [0m[91mGot 12 tokens: 64194 26711 100258 198 273 1677 220 100257 100260 100261 45520 100259[0m
